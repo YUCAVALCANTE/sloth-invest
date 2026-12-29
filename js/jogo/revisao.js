@@ -1,4 +1,4 @@
-// Eel.grid: revisão espaçada (caixas de Leitner) com os cartões das missões já concluídas.
+// Sloth.invest: revisão espaçada (caixas de Leitner) com os cartões das missões já concluídas.
 // Acertar de primeira empurra o cartão para mais longe (1, 3, 7, 16 e 35 dias); errar a traz de volta para amanhã.
 import { t, tx, L } from './i18n.js';
 import { h, rico, anunciar, limpar, mundo } from './ui.js';
@@ -42,7 +42,7 @@ export function telaRevisao(C, raiz) {
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('revisao')), h('h1', { tabindex: '-1' }, L('Ainda não há perguntas de revisão', 'No review questions yet')),
       h('p', { class: 'sub' }, L('As perguntas de revisão aparecem no dia seguinte ao fim de cada missão.', 'Review questions show up the day after you finish each mission.')));
     dizer(L('Conclua uma missão e volte amanhã.', 'Finish a mission and come back tomorrow.'));
-    limpar(F.botoes).append(h('a', { class: 'btn laranja', href: '#/' }, t('paraEstante')));
+    limpar(F.botoes).append(h('a', { class: 'btn telha', href: '#/' }, t('paraEstante')));
     { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
     return;
   }
@@ -59,7 +59,7 @@ export function telaRevisao(C, raiz) {
       h('p', { class: 'kicker' }, `${t('revisao')}${treino ? L(' · treino livre', ' · free practice') : ''} · ${i + 1}/${fila.length}`, ' · ', tx(C.missoes[it.mid].titulo)),
       rico(it.ex.enunciado, 'h1', { tabindex: '-1' }), (it.ex.contexto || []).map(contexto), x.el, ret);
     dizer(L('Puxe pela memória. Sem pressa.', 'Dig into your memory. No rush.'));
-    const b = h('button', { type: 'button', class: 'btn laranja', onclick: () => {
+    const b = h('button', { type: 'button', class: 'btn telha', onclick: () => {
       const r = x.conferir();
       ret.hidden = false;
       if (r.vazio) { ret.className = 'retorno aviso'; limpar(ret).append(h('p', { class: 'retorno-tit' }, r.vazio)); return; }
@@ -71,7 +71,7 @@ export function telaRevisao(C, raiz) {
         ret.className = 'retorno ok'; ret.setAttribute('role', 'status');
         limpar(ret).append(h('p', { class: 'retorno-tit' }, t('certo')), rico(it.ex.explica));
         vivo.reagir('feliz'); som.certo();
-        limpar(F.botoes).append(h('button', { type: 'button', class: 'btn laranja', onclick: () => { i++; i < fila.length ? mostrar() : fim(); } }, t('seguir')));
+        limpar(F.botoes).append(h('button', { type: 'button', class: 'btn telha', onclick: () => { i++; i < fila.length ? mostrar() : fim(); } }, t('seguir')));
         F.botoes.querySelector('button').focus();
       } else {
         ret.className = 'retorno nao'; ret.setAttribute('role', 'alert');
@@ -93,7 +93,7 @@ export function telaRevisao(C, raiz) {
       h('p', { class: 'small' }, L('As que você errou voltam amanhã; as certas, daqui a mais tempo.', 'The ones you missed come back tomorrow; the right ones, later on.')));
     vivo.reagir('feliz');
     dizer(L('Quem mede de novo de vez em quando não perde a mão.', 'Measure again now and then and you never lose the touch.'));
-    limpar(F.botoes).append(h('a', { class: 'btn laranja', href: '#/' }, t('paraEstante')));
+    limpar(F.botoes).append(h('a', { class: 'btn telha', href: '#/' }, t('paraEstante')));
     { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   }
   mostrar();

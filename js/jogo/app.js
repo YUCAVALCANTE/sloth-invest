@@ -1,16 +1,16 @@
-// Eel.grid: abertura do jogo, rotas e telas (o grande móbile, uma peça por mundo, caderno, selos).
-// Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado  #/oficina  #/poraque  #/regras
+// Sloth.invest: abertura do jogo, rotas e telas (a manta com um quadrado por mundo, caderno, selos).
+// Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado  #/oficina  #/especie  #/regras
 import { t, tx, L, getLang, setLang, idiomaInicial, nomeMundo } from './i18n.js';
-import { h, rico, fala, anunciar, limpar, rodape, mundo as mobile, bicho, s } from './ui.js';
+import { h, rico, fala, anunciar, limpar, rodape, mundo as quadro, bicho } from './ui.js';
 import * as E from './estado.js';
-import { eelVivo } from './mascote.js';
+import { slothViva } from './mascote.js';
 import { icone } from './icones.js';
 import { telaMissao } from './missao.js';
 import { telaRevisao, itensDevidos } from './revisao.js';
 import { telaDiagnostico } from './diagnostico.js';
 import { telaProjeto } from './projeto.js';
 import { telaCertificado } from './certificado.js';
-import { telaOficina, telaPoraque, telaRegras } from './paginas.js';
+import { telaOficina, telaEspecie, telaRegras } from './paginas.js';
 import { calcularConquistas, selo } from './conquistas.js';
 import { fecharFoco } from './foco.js';
 import { situacao, mundoLiberado, feitasNoMundo, proximaMissao, totalFeitas, dominio } from './progresso.js';
@@ -41,7 +41,7 @@ function abrirAjustes() {
     return h('div', { class: 'aj-linha' }, h('label', { for: id }, rot), c, desc ? h('p', { class: 'small' }, desc) : null);
   };
   let confirmar = false;
-  const apagar = h('button', { type: 'button', class: 'btn branco perigo', onclick: () => {
+  const apagar = h('button', { type: 'button', class: 'btn cru perigo', onclick: () => {
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
     E.limparProgresso(); anunciar(t('apagado')); fechar(); rota();
   } }, t('apagar'));
@@ -67,48 +67,39 @@ function trocarIdioma(l) {
 function montarTopo() {
   limpar(topo).append(h('div', { class: 'topo-in' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': t('voltarCf') }, h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
-    h('a', { class: 'marca', href: '#/' }, 'Eel.grid'),
+    h('a', { class: 'marca', href: '#/' }, 'Sloth.invest'),
     h('nav', { class: 'topo-acoes', 'aria-label': L('Atalhos', 'Shortcuts') },
       h('div', { class: 'lang', role: 'group', 'aria-label': L('Idioma', 'Language') }, ['pt', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': String(getLang() === l), 'aria-label': l === 'pt' ? 'PT, Português' : 'EN, English', onclick: () => { if (getLang() !== l) trocarIdioma(l); } }, l.toUpperCase()))),
       h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('ajustes'), onclick: abrirAjustes }, icone('engrenagem')),
       botaoConta())));
 }
 
-// ---------- início: o nome pendurado na haste, o Eel e o grande móbile, com uma peça por mundo ----------
+// ---------- início: a mata de crochê com a Sloth no galho, o nome e a manta de doze quadrados ----------
 function telaInicio() {
-  const st = E.estado(), prox = proximaMissao(C), novo = !Object.keys(st.missoes).length, vivo = eelVivo('na-entrada');
-  setTimeout(() => vivo.reagir(novo ? null : 'feliz'), 500);
+  const st = E.estado(), prox = proximaMissao(C), novo = !Object.keys(st.missoes).length, vivo = slothViva('na-entrada');
+  setTimeout(() => vivo.reagir(novo ? null : 'feliz'), 700);
   const destino = prox ? [`#/missao/${prox}`, novo ? t('comecar') : t('continuar')] : st.missoes[C.projeto.id]?.concluida ? ['#/certificado', t('certificado')] : ['#/projeto', t('projeto')];
   const entrada = h('section', { class: 'entrada', 'aria-labelledby': 'titulo' },
-    h('h1', { id: 'titulo', tabindex: '-1' }, h('img', { src: 'img/logo.webp', alt: 'Eel.grid', width: 900, height: 360, fetchpriority: 'high' })), vivo.el,
-    h('div', { class: 'entrada-tx' }, h('p', { class: 'slogan' }, t('slogan')), h('p', { class: 'lead' }, t('lead')),
+    h('div', { class: 'mata', 'aria-hidden': 'true' }, vivo.el),
+    h('div', { class: 'entrada-tx papel' }, h('h1', { id: 'titulo', tabindex: '-1' }, h('img', { src: 'img/logo.webp', alt: 'Sloth.invest', width: 1260, height: 266, fetchpriority: 'high' })), h('p', { class: 'slogan' }, t('slogan')), h('p', { class: 'lead' }, t('lead')),
       prox && !novo ? h('p', { class: 'proxima' }, t('proximaMissao'), ' ', h('b', {}, tx(C.missoes[prox].titulo))) : null,
-      h('p', { class: 'acoes' }, h('a', { class: 'btn laranja grande', href: destino[0] }, destino[1]), novo ? h('a', { class: 'btn branco', href: '#/diagnostico' }, t('jaSei')) : null),
-      novo ? h('p', { class: 'small' }, t('primeiraVez')) : null));
-  limpar(raiz).append(h('div', { class: 'casa-pag' }, entrada, mapa(), totalFeitas(C) ? placar() : null, prateleira(), rodape()));
+      h('p', { class: 'acoes' }, h('a', { class: 'btn telha grande', href: destino[0] }, destino[1]), novo ? h('a', { class: 'btn cru', href: '#/diagnostico' }, t('jaSei')) : null),
+      h('p', { class: 'small' }, novo ? `${t('primeiraVez')} ` : '', t('naoRecomenda'))));
+  limpar(raiz).append(entrada, mapa(), totalFeitas(C) ? placar() : null, prateleira(), rodape());
 }
 
-// posições no palco de 1160 de largura: [centro x, comprimento do fio] de cada mundo do ato; o último número é de onde desce o fio do ato seguinte
-const POUSO = { 1: [[150, 54], [436, 128], [722, 40], [1010, 104]], 2: [[230, 96], [580, 30], [930, 110]], 3: [[230, 40], [580, 118], [930, 60]], 4: [[330, 30], [830, 100]] };
-const DESCE = [580, 292, 868, 580];
 function mapa() {
-  const prox = proximaMissao(C), tudo = totalFeitas(C) >= C.ordem.length, LW = 1160, RX = 520;
-  const curva = (x, x0) => 74 - 34 * (1 - ((x - 580) / RX) ** 2) + (x - 580) * 0 + x0 * 0;
-  const ato = k => {
-    const ms = C.mundos.filter(m => m.ato === k), pos = POUSO[k], alt = Math.max(...pos.map(p => p[1])) + 74, entra = DESCE[k - 1], pronto = ms.every(m => feitasNoMundo(m) === m.missoes.length);
-    const haste = s('svg', { viewBox: `0 0 ${LW} ${alt + 12}`, class: 'hastes', 'aria-hidden': 'true' }, s('path', { d: `M${entra} 0V${curva(entra, 0)}`, class: 'fio' }), s('image', { href: 'img/ilhos.webp', x: entra - 11, y: -9, width: 22, height: 22 }), s('path', { d: `M${580 - RX} 74Q580 6 ${580 + RX} 74`, class: 'viga-s' }), s('path', { d: `M${580 - RX} 74Q580 6 ${580 + RX} 74`, class: 'viga' }), pos.map(([x, c]) => s('path', { d: `M${x} ${curva(x, 0)}V${curva(x, 0) + c + 14}`, class: 'fio' })), s('circle', { cx: entra, cy: curva(entra, 0), r: 6, class: 'no' }));
-    return h('li', { class: `ato ato-${k}${pronto ? ' pronto' : ''}` }, h('h3', { class: 'ato-nome' }, h('span', {}, t('ato', { n: k })), ' ', tx(C.atos[k - 1].nome)), haste,
-      h('ol', { class: 'pecas' }, ms.map((m, i) => {
-        const lib = mundoLiberado(C, m), f = feitasNoMundo(m), n = m.missoes.length, nn = String(m.numero).padStart(2, '0'), aqui = prox && m.missoes.includes(prox), estado = f === n ? 'pronto' : lib ? 'aberto' : 'fechado', [x, c] = pos[i];
-        const corpo = [f === n ? h('i', { class: `luz luz-${(m.numero - 1) % 4}`, 'aria-hidden': 'true' }) : null, mobile(m.numero, estado), h('span', { class: 'pc-nome' }, h('b', {}, `${nn} ${nomeMundo(m.numero)}`), h('span', { class: 'pc-tema' }, tx(m.tema)),
-          h('span', { class: 'pc-bolas', 'aria-hidden': 'true' }, m.missoes.map((_, j) => h('i', { class: j < f ? 'cheia' : '' }))), h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') })}`),
-          aqui ? h('span', { class: 'pc-aqui' }, f || Object.keys(E.estado().missoes).length ? L('você está aqui', 'you are here') : L('comece aqui', 'start here')) : null)];
-        const li = h('li', { class: `peca ${estado}`, 'data-mundo': m.numero }, lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('div', { class: 'pc-in' }, corpo));
-        li.style.setProperty('--x', `${x / LW * 100}%`); li.style.setProperty('--y', String((curva(x, 0) + c) / LW)); return li;
-      })));
+  const prox = proximaMissao(C), tudo = totalFeitas(C) >= C.ordem.length;
+  const cela = m => {
+    const lib = mundoLiberado(C, m), f = feitasNoMundo(m), n = m.missoes.length, nn = String(m.numero).padStart(2, '0'), aqui = prox && m.missoes.includes(prox), estado = f === n ? 'pronto' : lib ? 'aberto' : 'fechado', abre = C.mundos.find(x => x.ato === m.ato) === m;
+    const corpo = [quadro(m.numero, estado), h('span', { class: 'qd-etiqueta' }, h('b', {}, `${nn} ${nomeMundo(m.numero)}`), h('span', { class: 'qd-tema' }, tx(m.tema)),
+      h('span', { class: 'qd-pontos', 'aria-hidden': 'true' }, m.missoes.map((_, j) => h('i', { class: j < f ? 'cheia' : '' }))), h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') })}`)),
+      aqui ? h('span', { class: 'qd-aqui' }, f || Object.keys(E.estado().missoes).length ? L('você está aqui', 'you are here') : L('comece aqui', 'start here')) : null];
+    return h('li', { class: `cela ${estado}`, 'data-mundo': m.numero }, abre ? h('span', { class: `ato-fita ato-${m.ato}` }, `${t('ato', { n: m.ato })}: ${tx(C.atos[m.ato - 1].nome)}`) : null, lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('div', { class: 'qd-in' }, corpo));
   };
-  return h('section', { class: 'mapa', 'aria-labelledby': 'mapa-t' }, h('div', { class: 'mapa-tit' }, h('h2', { id: 'mapa-t' }, t('estante')), h('p', {}, t('estanteTx'))), h('ol', { class: 'atos' }, [1, 2, 3, 4].map(ato)),
-    h('a', { class: `final${tudo ? ' aberta' : ''}`, href: '#/projeto' }, h('b', {}, `${t('projeto')}: ${tx(C.projeto.titulo)}`), h('span', {}, E.estado().missoes[C.projeto.id]?.concluida ? t('concluida') : tudo ? t('comecarMissao') : L(`Abre com as ${C.ordem.length} missões prontas`, `Opens with all ${C.ordem.length} missions done`))));
+  return h('section', { class: 'mapa', 'aria-labelledby': 'mapa-t' }, h('div', { class: 'mapa-tit' }, h('h2', { id: 'mapa-t' }, t('estante')), h('p', {}, t('estanteTx'))),
+    h('div', { class: 'manta-mapa' }, h('ol', { class: 'celas' }, C.mundos.map(cela)),
+      h('a', { class: `final${tudo ? ' aberta' : ''}`, href: '#/projeto' }, h('img', { src: 'img/selo-projeto.webp', alt: '', width: 240, height: 240 }), h('span', {}, h('b', {}, `${t('projeto')}: ${tx(C.projeto.titulo)}`), h('small', {}, E.estado().missoes[C.projeto.id]?.concluida ? t('concluida') : tudo ? t('comecarMissao') : L(`Abre com as ${C.ordem.length} missões prontas`, `Opens with all ${C.ordem.length} missions done`))))));
 }
 
 function placar() {
@@ -121,41 +112,41 @@ function placar() {
 
 function prateleira() {
   const dev = itensDevidos(C).length, conq = calcularConquistas(C, E.estado());
-  const item = (href, img, rot, sub) => h('li', {}, h('a', { href }, h('img', { src: `img/${img}.webp`, alt: '', width: 160, height: 160, loading: 'lazy' }), h('b', {}, rot), h('small', {}, sub)));
+  const item = (href, img, rot, sub) => h('li', {}, h('a', { href }, h('img', { src: `img/${img}.webp`, alt: '', width: 240, height: 240, loading: 'lazy' }), h('b', {}, rot), h('small', {}, sub)));
   return h('nav', { class: 'prateleira', 'aria-label': t('gavetas') }, h('ul', {},
-    item('#/oficina', 'selos/oficina', t('oficina'), t('oficinaTx')), item('#/revisao', 'selos/revisao', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
-    item('#/diario', 'selos/primeira', t('diario'), t('diarioTx', { n: totalFeitas(C) })), item('#/conquistas', 'selos/sequencia', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
-    item('#/diagnostico', 'selos/calibrado', t('jaSei'), t('jaSeiTx')), item('#/certificado', 'selos/projeto', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length })),
-    item('#/regras', 'selos/regras', t('regras'), L('Tarifas, leis e segurança', 'Tariffs, laws and safety')), item('#/poraque', 'retrato-eel', t('poraque'), 'Electrophorus voltai')));
+    item('#/oficina', 'selo-mesa', t('oficina'), t('oficinaTx')), item('#/revisao', 'selo-revisao', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
+    item('#/diario', 'selo-primeira', t('diario'), t('diarioTx', { n: totalFeitas(C) })), item('#/conquistas', 'selo-sequencia', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
+    item('#/diagnostico', 'selo-calibrado', t('jaSei'), t('jaSeiTx')), item('#/certificado', 'selo-projeto', t('certificado'), t('certificadoTx', { a: totalFeitas(C), b: C.ordem.length })),
+    item('#/regras', 'selo-regras', t('regras'), L('Impostos, garantias e datas', 'Taxes, guarantees and dates')), item('#/especie', 'retrato-sloth', t('especie'), 'Bradypus torquatus')));
 }
 
-// ---------- um mundo: a peça do móbile com as três missões ----------
+// ---------- um mundo: o quadrado da manta com as três missões ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
   if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
   const pronto = feitasNoMundo(m) === m.missoes.length;
   limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
-    h('article', { class: 'papel mundo' }, h('div', { class: 'mundo-topo' }, h('figure', { class: 'mundo-fig', 'aria-hidden': 'true' }, mobile(m.numero, pronto ? 'pronto' : 'aberto'), bicho(C.missoes[m.missoes[m.missoes.length - 1]].quem)),
+    h('article', { class: 'papel mundo' }, h('div', { class: 'mundo-topo' }, h('figure', { class: 'mundo-fig', 'aria-hidden': 'true' }, quadro(m.numero, pronto ? 'pronto' : 'aberto'), bicho(C.missoes[m.missoes[m.missoes.length - 1]].quem)),
       h('div', {}, h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(C.atos[m.ato - 1].nome)} · ${t('mundo', { n: String(m.numero).padStart(2, '0') })}`), h('h1', { tabindex: '-1' }, nomeMundo(m.numero)), h('p', { class: 'mundo-tema' }, tx(m.tema)), rico(m.missao, 'p', { class: 'lead' }))),
       h('ol', { class: 'sumario' }, m.missoes.map((id, i) => { const mi = C.missoes[id], sit = situacao(C, id), d = dominio(C, id), rot = t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar');
         return h('li', { class: sit }, h('span', { class: 'cap-n', 'aria-hidden': 'true' }, String(i + 1)), h('div', { class: 'cap-tx' }, h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : null), h('p', { class: 'small' }, sit === 'travada' ? L('Abre depois da anterior', 'Opens after the previous one') : t(sit), d ? ` · ${t(`nivel${d}`)}` : '')),
-          sit === 'travada' ? null : h('a', { class: `btn mini ${sit === 'concluida' ? 'creme' : 'laranja'}`, href: `#/missao/${id}`, 'aria-label': `${rot}: ${tx(mi.titulo)}` }, rot)); })),
+          sit === 'travada' ? null : h('a', { class: `btn mini ${sit === 'concluida' ? 'cru' : 'telha'}`, href: `#/missao/${id}`, 'aria-label': `${rot}: ${tx(mi.titulo)}` }, rot)); })),
       h('section', { class: 'sabe' }, h('h2', {}, t('vaiSaber')), rico(m.sabe))), rodape()));
   raiz.querySelector('h1').focus();
 }
 
-// ---------- caderno de medidas: as regras das missões concluídas e as palavras de cada mundo ----------
+// ---------- caderno: as regras das missões concluídas e as palavras de cada mundo ----------
 function telaDiario() {
   const feita = id => E.estado().missoes[id]?.concluida, mundos = C.mundos.filter(m => m.missoes.some(feita));
   limpar(raiz).append(h('div', { class: 'pagina' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('diario')),
-    h('div', { class: 'diario-topo' }, h('p', { class: 'lead' }, mundos.length ? L('Cada mundo pendura aqui as regras que você já mediu.', 'Each world hangs here the rules you have already measured.') : L('O caderno está em branco. Cada missão concluída deixa aqui a sua regra.', 'The notebook is blank. Each mission you complete leaves its rule here.')), h('img', { src: 'img/eel-firme.webp', alt: '', width: 700, height: 359 }))),
-    mundos.map(m => h('section', { class: 'papel medida-mundo' }, h('div', { class: 'mm-cab' }, mobile(m.numero, 'pronto', 'mob-mini'), h('h2', {}, h('span', {}, String(m.numero).padStart(2, '0')), nomeMundo(m.numero))), h('ul', {}, m.missoes.filter(feita).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra), h('details', {}, h('summary', {}, t('termos')), h('dl', {}, C.missoes[id].termos.map(x => h('div', {}, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span'))))))))))), rodape()));
+    h('div', { class: 'diario-topo' }, h('p', { class: 'lead' }, mundos.length ? L('As regras que você já costurou, mundo por mundo.', 'The rules you have already sewn, world by world.') : L('O caderno está em branco. Cada missão concluída deixa aqui a sua regra.', 'The notebook is blank. Each mission you complete leaves its rule here.')), h('img', { src: 'img/sloth-feliz.webp', alt: '', width: 840, height: 924 }))),
+    mundos.map(m => h('section', { class: 'papel medida-mundo' }, h('div', { class: 'mm-cab' }, quadro(m.numero, 'pronto', 'qd-mini'), h('h2', {}, h('span', {}, String(m.numero).padStart(2, '0')), nomeMundo(m.numero))), h('ul', {}, m.missoes.filter(feita).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra), h('details', {}, h('summary', {}, t('termos')), h('dl', {}, C.missoes[id].termos.map(x => h('div', {}, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span'))))))))))), rodape()));
   raiz.querySelector('h1').focus();
 }
 
 function telaConquistas() {
   const lista = calcularConquistas(C, E.estado());
-  limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('conquistas')), h('p', { class: 'lead' }, L('Peças por coisas que o jogo viu você fazer. Não liberam nada: só contam o que você já sabe.', 'Pieces for things the game saw you do. They unlock nothing: they just show what you already know.')),
+  limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('conquistas')), h('p', { class: 'lead' }, L('Rodas de crochê por coisas que o jogo viu você fazer. Não liberam nada: só contam o que você já sabe.', 'Crochet rounds for things the game saw you do. They unlock nothing: they just show what you already know.')),
     h('ul', { class: 'selos' }, lista.map(c => h('li', { class: c.ganha ? 'ganho' : 'falta' }, selo(c, c.ganha), h('b', {}, tx(c.nome)), h('small', {}, tx(c.desc)), h('small', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : `${c.a}/${c.b}`))))), rodape()));
   raiz.querySelector('h1').focus();
 }
@@ -176,7 +167,7 @@ function rota() {
   else if (tela === 'diario') telaDiario();
   else if (tela === 'conquistas') telaConquistas();
   else if (tela === 'oficina') telaOficina(C, raiz);
-  else if (tela === 'poraque') telaPoraque(raiz);
+  else if (tela === 'especie') telaEspecie(raiz);
   else if (tela === 'regras') telaRegras(raiz);
   else if (tela === 'certificado') { limpar(raiz); telaCertificado(C, raiz); raiz.querySelector('h1')?.focus(); }
   else { telaInicio(); if (rota.vezes++) raiz.querySelector('h1')?.focus(); else scrollTo(0, 0); }
@@ -193,8 +184,8 @@ async function baixar() {
     } catch {
       montarTopo();
       await new Promise(ok => {
-        limpar(raiz).append(h('div', { class: 'pagina' }, h('section', { class: 'papel erro-carga', role: 'alert' }, h('img', { src: 'img/eel-solto.webp', alt: '', width: 700, height: 467 }), h('h1', { tabindex: '-1' }, t('erroCarregar')), h('p', {}, L('Seu progresso está guardado neste aparelho. Confira a conexão e tente de novo.', 'Your progress is saved on this device. Check your connection and try again.')),
-          h('p', { class: 'acoes' }, h('button', { type: 'button', class: 'btn laranja', onclick: e => { e.currentTarget.disabled = true; ok(); } }, t('tentarDeNovo'))))));
+        limpar(raiz).append(h('div', { class: 'pagina' }, h('section', { class: 'papel erro-carga', role: 'alert' }, h('img', { src: 'img/sloth-preocupa.webp', alt: '', width: 840, height: 924 }), h('h1', { tabindex: '-1' }, t('erroCarregar')), h('p', {}, L('Seu progresso está guardado neste aparelho. Confira a conexão e tente de novo.', 'Your progress is saved on this device. Check your connection and try again.')),
+          h('p', { class: 'acoes' }, h('button', { type: 'button', class: 'btn telha', onclick: e => { e.currentTarget.disabled = true; ok(); } }, t('tentarDeNovo'))))));
         raiz.querySelector('button').focus();
       });
     }

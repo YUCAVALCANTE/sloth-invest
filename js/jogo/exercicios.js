@@ -1,4 +1,4 @@
-// Eel.grid: os tipos de exercício. Cada um monta a sua área e sabe conferir a própria resposta.
+// Sloth.invest: os tipos de exercício. Cada um monta a sua área e sabe conferir a própria resposta.
 //   escolha     uma opção certa entre três ou quatro (rádio nativo, com o porquê de cada opção)
 //   multipla    marcar todas as opções que valem (caixas de marcar)
 //   classificar pôr cada item num grupo (um grupo de rádios por item)
@@ -179,8 +179,8 @@ const TIPOS = {
       el: h('p', { class: 'num-linha' }, h('label', { for: id }, tx(ex.rotulo) || L('Sua resposta', 'Your answer')), h('span', { class: 'num-caixa' }, inp, ex.unidade ? h('span', { class: 'num-un' }, tx(ex.unidade)) : null)),
       focar: () => inp,
       conferir() {
-        let bruto = inp.value.replace(/\s/g, '').replace('%', '');
-        if (/^-?\d{1,3}([.,]\d{3})+$/.test(bruto) && Math.abs(ex.resposta) >= 1000) bruto = bruto.replace(/[.,]/g, ''); // 25.088 ou 25,088 = vinte e cinco mil
+        let bruto = inp.value.replace(/[^\d.,-]/g, '');
+        if (/^-?\d{1,3}([.,]\d{3})+$/.test(bruto) && Math.abs(ex.resposta) >= 1000) bruto = bruto.replace(/[.,]/g, ''); else if (/[.,]\d{3}[.,]\d{1,2}$/.test(bruto)) bruto = bruto.replace(/[.,](?=.*[.,])/g, ''); // 25.088 ou 25,088 = vinte e cinco mil
         const v = parseFloat(bruto.replace(',', '.'));
         if (!isFinite(v)) return { vazio: t('digiteNumero') };
         const ok = Math.abs(v - ex.resposta) <= (ex.tolerancia ?? 0.05) + 1e-9;

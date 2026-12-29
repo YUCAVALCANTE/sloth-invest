@@ -1,14 +1,14 @@
-// Eel.grid: idioma das páginas de leitura (ementa, aulas e 404) e o pequeno móbile de mexer da ementa.
+// Sloth.invest: idioma das páginas de leitura (ementa, aulas e 404) e a pequena bancada das taxas, na ementa.
 import { idiomaInicial, setLang, getLang, L } from './jogo/i18n.js';
-import { pesos, num } from './jogo/movel.js';
+import { fios, num, reais } from './jogo/figuras.js';
 const prova = document.querySelector('[data-prova]');
 function pintarProva() {
   if (!prova) return;
-  const campo = prova.querySelector('input'), min = +campo.value, chuveiro = 5.5 * min / 60 * 30, casa = [[chuveiro, 'chuveiro'], [32.4, 'gela'], [15, 'tv'], [9, 'luz']];
-  campo.setAttribute('aria-valuetext', L(`${min} minutos`, `${min} minutes`));
-  document.querySelector('[data-movel]').replaceChildren(pesos(casa.map(([v, des]) => ({ v, des, txt: `${num(v)} kWh` })), L('Móbile com chuveiro, geladeira, televisão e lâmpadas. O mais pesado fica mais baixo.', 'Mobile with shower, fridge, TV and light bulbs. The heaviest hangs lowest.')));
-  const t = L(`Chuveiro por ${min} min ao dia: ${num(chuveiro, 1)} kWh no mês. `, `Shower for ${min} min a day: ${num(chuveiro, 1)} kWh a month. `);
-  document.querySelector('[data-frase]').textContent = t + (chuveiro > 32.4 ? L('É o que mais pesa.', 'It weighs the most.') : L('Agora quem mais pesa é a geladeira.', 'Now the fridge weighs the most.'));
+  const campo = prova.querySelector('input'), taxa = +campo.value, vira = t => { let v = 0; for (let k = 0; k < 360; k++) v = v * (1 + (8 - t) / 1200) + 200; return v; }, a = vira(0.2), b = vira(taxa), txt = `${num(taxa, 1)}%`;
+  campo.setAttribute('aria-valuetext', txt); prova.querySelector('output').textContent = txt;
+  const frase = L(`Em 30 anos, R$ 200 por mês viram ${reais(b, 0)}. Com taxa de 0,2%, virariam ${reais(a, 0)}.`, `In 30 years, R$ 200 a month becomes ${reais(b, 0)}. With a 0.2% fee, it would become ${reais(a, 0)}.`);
+  document.querySelector('[data-fios]').replaceChildren(fios([{ nome: L('Posto do próprio bolso', 'Put in from own pocket'), v: 72000, txt: reais(72000, 0), cor: 'b' }, { nome: L('Com taxa de 0,2% ao ano', 'With a 0.2% yearly fee'), v: a, txt: reais(a, 0), cor: 'c' }, { nome: L(`Com taxa de ${txt} ao ano`, `With a ${txt} yearly fee`), v: b, txt: reais(b, 0), cor: 'a' }], frase));
+  document.querySelector('[data-frase]').textContent = taxa <= .2 ? frase : `${frase} ${L(`A tesoura cortou ${reais(a - b, 0)}.`, `The scissors cut off ${reais(a - b, 0)}.`)}`;
 }
 const TITULO = document.title;
 function pintar() {
@@ -16,7 +16,7 @@ function pintar() {
   document.querySelectorAll('[data-l]').forEach(el => { el.hidden = el.dataset.l !== l; });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   // em português fica o título completo da página (é o que a busca mostra); em inglês, o do topo da página
-  const h = document.querySelector('h1'); document.title = l === 'pt' || !h ? TITULO : `${[...h.querySelectorAll(`[data-l=${l}]`)].map(x => x.textContent).join(' ')} · Eel.grid`;
+  const h = document.querySelector('h1'); document.title = l === 'pt' || !h ? TITULO : `${[...h.querySelectorAll(`[data-l=${l}]`)].map(x => x.textContent).join(' ')} · Sloth.invest`;
   pintarProva();
 }
 setLang(idiomaInicial());

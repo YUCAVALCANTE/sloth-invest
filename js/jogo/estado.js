@@ -1,5 +1,5 @@
-// Eel.grid: progresso e ajustes no localStorage, com versão. Junta o progresso local com o da conta.
-const CHAVE = 'eel-grid:v1';
+// Sloth.invest: progresso e ajustes no localStorage, com versão. Junta o progresso local com o da conta.
+const CHAVE = 'sloth-invest:v1';
 const VERSAO = 1;
 
 const novo = () => ({

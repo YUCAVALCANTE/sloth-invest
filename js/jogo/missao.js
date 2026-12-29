@@ -1,7 +1,8 @@
-// Eel.grid: uma missão inteira em tela focada.
+// Sloth.invest: uma missão inteira em tela focada.
 // Abertura (o caso e a ideia) → etapas → situação nova (transferência) → regra para o caderno → resultado e próxima missão.
-import { t, tx, L, nomeMundo } from './i18n.js';
-import { h, rico, ricoBlocos, fala, anunciar, limpar, mundo as mobile } from './ui.js';
+import { t, tx, L, nomeMundo, dataCurta } from './i18n.js';
+import { CONFERIDO } from './parametros.js';
+import { h, rico, ricoBlocos, fala, anunciar, limpar, mundo as quadro } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
@@ -13,13 +14,13 @@ import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
 const XP_ETAPA = 10, XP_TRANSF = 20, XP_MISSAO = 25;
 const FALAS_OK = [
-  () => L('Boa! Esse porquê volta nas próximas missões.', 'Nice! That reason comes back in later missions.'),
-  () => L('Mediu, comparou, concluiu. É assim que se faz.', 'You measured, compared and concluded. That\'s how it\'s done.'),
-  () => L('Vale para uma casa e vale para a vila inteira.', 'It works for one home and for the whole village.'),
+  () => L('Bom ponto. Esse porquê volta mais adiante.', 'Good stitch. That reason comes back later on.'),
+  () => L('Você comparou antes de decidir. É esse o jeito.', 'You compared before deciding. That\'s the way.'),
+  () => L('Devagar, e certo. Mais uma volta na manta.', 'Slowly, and right. One more round on the blanket.'),
 ];
-// mundos que falam de instalação elétrica: o aviso de segurança aparece na abertura
-const SEGURANCA = new Set([3, 4, 7, 11]);
-const avisoSeguro = () => h('p', { class: 'lembrete' }, h('b', {}, L('Só na simulação: ', 'Simulation only: ')), t('avisoSeguranca'));
+// mundos em que entram imposto, garantia ou regra que muda: a data da conferência aparece na abertura
+const COM_REGRA = new Set([4, 5, 6, 7, 9, 11]);
+const avisoRegra = () => h('p', { class: 'lembrete' }, h('b', {}, L(`Regras conferidas em ${dataCurta(CONFERIDO)}. `, `Rules checked on ${dataCurta(CONFERIDO)}. `)), L('Imposto, garantia e limite mudam. ', 'Taxes, guarantees and limits change. '), h('a', { href: '#/regras' }, L('Ver as fontes', 'See the sources')));
 
 export function telaMissao(C, raiz, id) {
   const mi = C.missoes[id];
@@ -51,11 +52,11 @@ export function telaMissao(C, raiz, id) {
   }
 
   function abertura() {
-    limpar(F.corpo).append(h('div', { class: 'cena-topo' }, mobile(mundo.numero)), kicker(L(`missão ${mundo.missoes.indexOf(id) + 1}`, `mission ${mundo.missoes.indexOf(id) + 1}`)), h('h1', { tabindex: '-1' }, tx(mi.titulo)),
+    limpar(F.corpo).append(h('div', { class: 'cena-topo' }, quadro(mundo.numero)), kicker(L(`missão ${mundo.missoes.indexOf(id) + 1}`, `mission ${mundo.missoes.indexOf(id) + 1}`)), h('h1', { tabindex: '-1' }, tx(mi.titulo)),
       fala(mi.quem, rico(mi.abertura)), mi.aparte ? fala(mi.aparte.quem, rico(mi.aparte.texto)) : null,
-      h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), ricoBlocos(mi.ideia)), SEGURANCA.has(mundo.numero) ? avisoSeguro() : null);
+      h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), ricoBlocos(mi.ideia)), COM_REGRA.has(mundo.numero) ? avisoRegra() : null);
     dizer(retomou ? t('retomando') : L('Leia o caso com calma. Quando quiser, comece.', 'Read the case at your own pace. Start when you like.'));
-    limpar(F.botoes).append(botao(t('comecarMissao'), 'laranja', () => ir(1)));
+    limpar(F.botoes).append(botao(t('comecarMissao'), 'telha', () => ir(1)));
     focarTitulo();
   }
 
@@ -72,18 +73,18 @@ export function telaMissao(C, raiz, id) {
     // a pergunta de certeza só aparece depois que a pessoa mexe na resposta (uma coisa de cada vez)
     if (certezaEl) ['change', 'input', 'click'].forEach(e => x.el.addEventListener(e, () => { if (!resolvido) certezaEl.hidden = false; }));
     reagir(null);
-    dizer(transf ? L('Situação nova, mesma ideia. Você consegue.', 'New situation, same idea. You can do it.') : lab ? L('Mexa em uma coisa de cada vez e olhe o que muda. O que você mediu?', 'Change one thing at a time and watch what moves. What did you measure?')
+    dizer(transf ? L('Situação nova, mesma ideia. Você consegue.', 'New situation, same idea. You can do it.') : lab ? L('Mexa em uma coisa de cada vez e olhe o que muda na figura.', 'Change one thing at a time and watch what changes in the picture.')
       : ex.tipo === 'numero' ? L('Estime primeiro, calcule depois. Papel e calculadora valem.', 'Estimate first, then calculate. Paper and calculator are fine.') : L('Sem pressa. Dá para tentar de novo.', 'No rush. You can try again.'));
 
     const rotDica = () => (pista < n ? `${t('pedirDica')} ${pista + 1}/${n + 1}` : t('exemplo'));
     const dica = k => h('div', { class: 'retorno-dica' }, h('b', {}, L(`Dica ${k + 1}: `, `Hint ${k + 1}: `)), rico(ex.pistas[k], 'span'));
     const caixaDicas = h('div', { class: 'dicas', role: 'status' }); retorno.before(caixaDicas);
-    const bDica = botao(rotDica(), 'creme', () => {
+    const bDica = botao(rotDica(), 'cru', () => {
       if (pista < n) { caixaDicas.append(dica(pista)); pista++; bDica.textContent = rotDica(); }
       else { demo = true; caixaDicas.append(h('div', { class: 'raciocinio' }, h('p', { class: 'rac-tit' }, t('exemplo')), ricoBlocos(ex.explica))); bDica.disabled = true; }
       mostrar(caixaDicas.lastElementChild);
     });
-    const bVer = botao(t('verificar'), 'laranja', conferir);
+    const bVer = botao(t('verificar'), 'telha', conferir);
     limpar(F.botoes).append(bDica, lab ? x.recomecar : null, bVer);
     focarTitulo();
 
@@ -102,7 +103,7 @@ export function telaMissao(C, raiz, id) {
         retorno.className = 'retorno ok';
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('certo')), certeza === 3 ? h('p', { class: 'calibra' }, t('calibrou')) : null, r.porque ? rico(r.porque) : null, ricoBlocos(ex.explica));
         dizer(FALAS_OK[((Number(indice) || 0) + (transf ? 2 : 0)) % 3]()); reagir('feliz'); som.certo();
-        limpar(F.botoes).append(botao(t('seguir'), 'laranja', () => ir(passo + 1)));
+        limpar(F.botoes).append(botao(t('seguir'), 'telha', () => ir(passo + 1)));
         F.botoes.querySelector('button').focus({ preventScroll: true });
       } else {
         if (certezaEl) certezaEl.hidden = true;
@@ -112,7 +113,7 @@ export function telaMissao(C, raiz, id) {
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, r.quase ? t('quase') : t('ainda')), certeza === 3 ? h('p', { class: 'calibra' }, t('surpresa')) : null,
           r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null, dar ? dica(0) : null);
         if (dar) { pista = 1; bDica.textContent = rotDica(); }
-        dizer(L('O móbile pendeu, e tudo bem: a inclinação mostra onde olhar.', 'The mobile tilted, and that\'s fine: the tilt shows where to look.')); reagir('preocupa'); som.erro();
+        dizer(L('Ponto solto se desmancha e se refaz. Veja onde ele escapou.', 'A loose stitch can be undone and redone. See where it slipped.')); reagir('preocupa'); som.erro();
       }
       mostrar(retorno); anunciar(retorno.textContent);
     }
@@ -120,8 +121,8 @@ export function telaMissao(C, raiz, id) {
 
   function regra() {
     limpar(F.corpo).append(kicker(), h('h1', { tabindex: '-1' }, t('regraDiario')), h('div', { class: 'regra-cartao' }, h('p', { class: 'rc-tit' }, tx(mi.titulo)), rico(mi.regra, 'p', { class: 'rc-regra' })));
-    dizer(L('Anote no caderno de medidas. Medida sem registro se perde.', 'Put it in the measurement notebook. A reading nobody writes down is lost.')); reagir('feliz');
-    limpar(F.botoes).append(botao(L('Anotar e concluir', 'Write it down and finish'), 'laranja', concluir));
+    dizer(L('Guarde no caderno. No dia do vento, é ele que você vai reler.', 'Keep it in the notebook. On a windy day, it\'s what you\'ll read again.')); reagir('feliz');
+    limpar(F.botoes).append(botao(L('Anotar e concluir', 'Write it down and finish'), 'telha', concluir));
     focarTitulo();
   }
 
@@ -135,15 +136,15 @@ export function telaMissao(C, raiz, id) {
     const prox = C.ordem[C.ordem.indexOf(id) + 1], feitas = mundo.missoes.filter(m => E.estado().missoes[m]?.concluida).length;
     const pronto = feitas === mundo.missoes.length, falta = mundo.missoes.length - feitas;
     limpar(F.corpo).append(h('div', { class: 'fim' },
-      h('figure', { class: 'fim-cena', 'aria-hidden': 'true' }, mobile(mundo.numero, pronto ? 'pronto' : 'aberto'), h('img', { class: 'fim-eel', src: 'img/eel-salto.webp', alt: '', width: 700, height: 454 })),
-      kicker(), h('h1', { tabindex: '-1' }, pronto ? L(`${nomeMundo(mundo.numero)} começou a girar!`, `${nomeMundo(mundo.numero)} has started to turn!`) : t('fimTitulo')),
+      h('figure', { class: 'fim-cena', 'aria-hidden': 'true' }, quadro(mundo.numero, pronto ? 'pronto' : 'aberto'), h('img', { class: 'fim-sloth', src: 'img/sloth-feliz.webp', alt: '', width: 840, height: 924 })),
+      kicker(), h('h1', { tabindex: '-1' }, pronto ? L(`O quadrado ${nomeMundo(mundo.numero)} está pronto!`, `The ${nomeMundo(mundo.numero)} square is finished!`) : t('fimTitulo')),
       h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.')), avisoNovas(novas),
-      h('p', {}, pronto ? L('As três missões estão feitas. Esta parte do grande móbile agora se move e projeta sua cor.', 'All three missions are done. This part of the great mobile now moves and casts its colour.') : L(`${falta === 1 ? 'Falta uma missão' : `Faltam ${falta} missões`} para esta parte do móbile girar.`, `${falta} more mission${falta > 1 ? 's' : ''} until this part of the mobile turns.`)),
+      h('p', {}, pronto ? L('As três missões estão feitas, e o quadrado foi costurado na manta.', 'All three missions are done, and the square is sewn into the blanket.') : L(`${falta === 1 ? 'Falta uma missão' : `Faltam ${falta} missões`} para fechar este quadrado.`, `${falta} more mission${falta > 1 ? 's' : ''} to finish this square.`)),
       h('div', { class: `marca-missao d${d}` }, h('b', {}, t('fimNivel', { n: t(`nivel${d}`) })), h('p', {}, t(`nivelExp${d}`)))));
     if (palavras) palavras.open = false;
-    dizer(prox ? L(`A próxima: “${tx(C.missoes[prox].titulo)}”`, `Up next: “${tx(C.missoes[prox].titulo)}”`) : L('O móbile inteiro gira. Agora falta o plano da vila!', 'The whole mobile is turning. Now for the village plan!')); reagir('feliz');
-    limpar(F.botoes).append(botao(t('paraEstante'), 'creme', () => { location.hash = '#/'; }),
-      prox ? botao(t('proxima'), 'laranja', () => { location.hash = `#/missao/${prox}`; }) : C.projeto ? botao(t('projeto'), 'laranja', () => { location.hash = '#/projeto'; }) : null);
+    dizer(prox ? L(`A próxima: “${tx(C.missoes[prox].titulo)}”`, `Up next: “${tx(C.missoes[prox].titulo)}”`) : L('Os doze quadrados estão prontos. Agora, a manta da família!', 'All twelve squares are ready. Now, the family\'s blanket!')); reagir('feliz');
+    limpar(F.botoes).append(botao(t('paraEstante'), 'cru', () => { location.hash = '#/'; }),
+      prox ? botao(t('proxima'), 'telha', () => { location.hash = `#/missao/${prox}`; }) : C.projeto ? botao(t('projeto'), 'telha', () => { location.hash = '#/projeto'; }) : null);
     focarTitulo(); anunciar(`${t('fimTitulo')}. ${xpGanho ? t('fimXp', { n: xpGanho }) : ''}`);
   }
   ir(passo);

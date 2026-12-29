@@ -1,4 +1,4 @@
-// Ajudante dos testes do Eel.grid: responde cada tipo de exercício pela interface, usando a resposta certa do conteúdo.
+// Ajudante dos testes do Sloth.invest: responde cada tipo de exercício pela interface, usando a resposta certa do conteúdo.
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -41,10 +41,11 @@ export async function responder(p, ex, certo = true) {
 export async function aplicarLab(onde, solucao) {
   const lab = onde.locator('.bancada').first();
   await lab.waitFor();
+  while (await lab.locator('.dv-btn[aria-expanded=false]').count()) await lab.locator('.dv-btn[aria-expanded=false]').first().click(); // abre a letra pequena
   await lab.evaluate((el, sol) => el.resolver(sol), solucao);
 }
 
-export const CHAVE = 'eel-grid:v1';
+export const CHAVE = 'sloth-invest:v1';
 export const botao = (p, nome) => p.locator('.piso-botoes .btn', { hasText: nome });
 
 // Joga uma missão inteira; devolve a página na tela de fim
@@ -69,10 +70,10 @@ export async function jogarMissao(p, base, id, { aoExercicio } = {}) {
 }
 
 export async function fazerProjeto(p, base, qual = 0, aoPasso) {
-  await p.goto(`${base}#/projeto`);
-  await p.locator('.comunidades label').nth(qual).click();
+  await p.goto(`${base}?f=${qual}#/projeto`);
+  await p.locator('.familias label').nth(qual).click();
   await botao(p, 'Começar o projeto').click();
-  for (const [k, d] of C.projeto.comunidades[qual].decisoes.entries()) {
+  for (const [k, d] of C.projeto.familias[qual].decisoes.entries()) {
     await p.locator('.foco-corpo h1').waitFor();
     if (aoPasso) await aoPasso(d, k);
     if (d.lab) {

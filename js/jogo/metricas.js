@@ -1,5 +1,5 @@
-// Eel.grid: métricas anônimas e opcionais, para saber em que etapa as pessoas param e que erro mais confunde.
-// O mesmo modelo dos outros jogos (tabela eventos do Supabase da Code Fauna, coluna jogo = 'grid'):
+// Sloth.invest: métricas anônimas e opcionais, para saber em que etapa as pessoas param e que erro mais confunde.
+// O mesmo modelo dos outros jogos (tabela eventos do Supabase da Code Fauna, coluna jogo = 'invest'):
 //  - nenhum nome, e-mail, conta, IP guardado ou identificador fixo; nada de cookies; nenhuma resposta digitada;
 //  - nada sai com Do Not Track ou Global Privacy Control ligados, nem com o ajuste "Métricas anônimas" desligado;
 //  - ninguém lê a tabela pela API: os números só saem agregados.
@@ -22,8 +22,8 @@ let fila = [], timer = null;
 export function ev(tipo, dados = {}) {
   if (!metricasPermitidas()) return;
   // contagem de visitas da Code Fauna (GoatCounter): só os passos da jornada, com o id da missão
-  if (/^(licao_inicio|licao_fim|desafio_ok)$/.test(tipo)) globalThis.CodeFaunaMedicao?.evento('eel-grid', tipo, dados.licao);
-  fila.push({ jogo: 'grid', tipo, idioma: getLang() === 'en' ? 'en' : 'pt',
+  if (/^(licao_inicio|licao_fim|desafio_ok)$/.test(tipo)) globalThis.CodeFaunaMedicao?.evento('sloth-invest', tipo, dados.licao);
+  fila.push({ jogo: 'invest', tipo, idioma: getLang() === 'en' ? 'en' : 'pt',
     licao: corta(dados.licao, 20), exercicio: corta(dados.exercicio, 20), acertou: dados.acertou, detalhe: corta(dados.detalhe, 300) });
   clearTimeout(timer);
   timer = setTimeout(enviar, 4000);

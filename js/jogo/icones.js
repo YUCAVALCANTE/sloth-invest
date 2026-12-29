@@ -1,4 +1,4 @@
-// Eel.grid: ícones de traço simples (24 × 24), como traço de carimbo: carimbos de conquista e atalhos do arquivo.
+// Sloth.invest: ícones de traço simples (24 × 24), como traço de carimbo: carimbos de conquista e atalhos do arquivo.
 import { s } from './ui.js';
 export const ICONES = {
   tensor: 'M4 8l8-4 8 4-8 4zM4 8v8l8 4V12M20 8v8l-8 4M8 6v8M16 6v8',

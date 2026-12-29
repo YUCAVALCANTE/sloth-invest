@@ -1,4 +1,4 @@
-// Eel.grid: "Já sei um pouco". Quatro fichas de um ato; com 3 certas, as missões do ato ficam liberadas
+// Sloth.invest: "Já sei um pouco". Quatro fichas de um ato; com 3 certas, as missões do ato ficam liberadas
 // (não contam como concluídas: o certificado continua pedindo cada missão).
 import { t, tx, L, nomeMundo } from './i18n.js';
 import { h, rico, anunciar, limpar } from './ui.js';
@@ -34,7 +34,7 @@ export function telaDiagnostico(C, raiz, ato) {
     const it = fila[i], x = montarExercicio(it.ex);
     limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('jaSei')} · ${t('ato', { n: ato })} · ${i + 1}/${fila.length}`), rico(it.ex.enunciado, 'h1', { tabindex: '-1' }), x.el);
     dizer(L('Responda o que você acha. Aqui não há dica.', 'Answer what you think. No hints here.'));
-    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn laranja', onclick: () => {
+    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn telha', onclick: () => {
       const r = x.conferir();
       if (r.vazio) { anunciar(r.vazio); dizer(r.vazio); return; }
       if (r.ok) certas++;
@@ -53,7 +53,7 @@ export function telaDiagnostico(C, raiz, ato) {
       h('p', { class: 'sub' }, passou ? L('As missões desta parte estão abertas. Vá direto ao que parecer novo.', 'This part\'s missions are open. Go straight to whatever looks new.')
         : L('Melhor fazer as missões desta parte na ordem; elas são curtas no começo.', 'Better to play this part\'s missions in order; they start short.')));
     dizer(passou ? L('Pode pular o que já sabe.', 'Skip what you already know.') : L('Sem problema. Vamos juntos.', 'No problem. We\'ll go together.'));
-    limpar(F.botoes).append(h('a', { class: 'btn laranja', href: '#/' }, t('paraEstante')));
+    limpar(F.botoes).append(h('a', { class: 'btn telha', href: '#/' }, t('paraEstante')));
     { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
   }
   mostrar();

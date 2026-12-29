@@ -1,4 +1,4 @@
-// Eel.grid: tela focada das missões, da revisão e do teste "Já sei um pouco" (o mesmo jeito do Coral.py e do Silk.web):
+// Sloth.invest: tela focada das missões, da revisão e do teste "Já sei um pouco" (o mesmo jeito do Coral.py e do Silk.web):
 // topo com "‹ Code Fauna", a marca, a barra de progresso e o ✕; conteúdo no centro; botões fixos na barra de baixo.
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
@@ -11,12 +11,12 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   const trilho = h('span', { class: 'fb-trilho' }, barra);
   const caixa = h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso da missão', 'Mission progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, rotulo, trilho);
   const corpo = h('div', { class: 'foco-corpo' });
-  const lado = h('aside', { class: 'foco-lado', 'aria-label': L('Eel e as palavras novas', 'Eel and the new words') });
+  const lado = h('aside', { class: 'foco-lado', 'aria-label': L('Sloth e as palavras novas', 'Sloth and the new words') });
   const botoes = h('div', { class: 'piso-botoes' });
   const piso = h('div', { class: 'piso-dentro' }, botoes);
   // sair no meio da missão pede confirmação num diálogo próprio (nada de window.confirm); o progresso fica salvo
-  const sair = h('button', { type: 'button', class: 'btn branco' }, '');
-  const ficar = h('button', { type: 'button', class: 'btn laranja' }, L('Continuar na missão', 'Keep going'));
+  const sair = h('button', { type: 'button', class: 'btn cru' }, '');
+  const ficar = h('button', { type: 'button', class: 'btn telha' }, L('Continuar na missão', 'Keep going'));
   const dialogo = h('dialog', { class: 'sair-dialogo', 'aria-labelledby': 'sair-t' },
     h('h2', { id: 'sair-t' }, L('Sair da missão?', 'Leave the mission?')),
     h('p', {}, L('O que você já fez fica salvo. Quando voltar, a missão continua do mesmo passo.', 'What you have done is saved. When you come back, the mission resumes at the same step.')),
@@ -39,7 +39,7 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   limpar(raiz).append(h('div', { class: 'foco' },
     h('header', { class: 'foco-topo' },
       cf,
-      h('span', { class: 'marca' }, 'Eel.grid'),
+      h('span', { class: 'marca' }, 'Sloth.invest'),
       caixa,
       x),
     h('div', { class: 'palco' }, h('div', { class: 'caderno' }, corpo), lado),

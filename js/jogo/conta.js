@@ -1,4 +1,4 @@
-// Eel.grid: conta opcional da Code Fauna (a mesma dos outros jogos), pelo Supabase.
+// Sloth.invest: conta opcional da Code Fauna (a mesma dos outros jogos), pelo Supabase.
 // Ninguém precisa entrar para jogar. Quem entra com Google, GitHub ou Microsoft tem o progresso salvo na nuvem,
 // continua em outro aparelho e pode emitir o certificado com código de validação.
 //
@@ -17,11 +17,14 @@ const NUVEM = {
   chave: 'sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR',
   provedores: ['google', 'github', 'azure'],
 };
-const TABELA = 'progresso_grid';
+// Tabela e código deste jogo no banco. Têm de ser os do supabase/esquema.sql (testes/esquema.mjs confere).
+const TABELA = 'progresso_invest';
+const JOGO = 'invest';
 // Mesma chave de sessão dos outros jogos (mesmo domínio): quem entrou lá já chega conectado aqui.
 const CHAVE_SESSAO = 'sb-mssudkzjvzbbdnlwnxso-auth-token';
 
-let sb = null, U = null, ativos = null, situacao = 'fora', envioT = null, aoMudar = () => {}, carregadoPara = null;
+let sb = null, U = null, ativos = null, situacao = 'fora', envioT = null, aoMudar = () => {}, carregadoPara = null, lido = false;
+// lido: o progresso da nuvem já foi lido e juntado nesta sessão. Sem isso, nada é gravado por cima dele.
 // situacao: 'fora' | 'carregando' | 'dentro' | 'erro'
 
 export const usuario = () => U;
@@ -79,15 +82,24 @@ async function entrou(ses) {
   carregadoPara = ses.user.id;
   U = ses.user; situacao = 'dentro';
   limparEndereco();
-  const { data, error } = await sb.from(TABELA).select('dados').eq('user_id', U.id).maybeSingle();
-  if (error) { situacao = 'erro'; aoMudar(); return; }
-  E.juntarProgresso(data?.dados);
+  lido = false;
   await enviar();
   aoMudar();
 }
 
+// Lê a linha da pessoa e junta com o que está no aparelho. Se falhar, a próxima gravação tenta de novo.
+async function ler() {
+  const { data, error } = await sb.from(TABELA).select('dados').eq('user_id', U.id).maybeSingle();
+  if (error || !U) return false;
+  lido = true;
+  E.juntarProgresso(data?.dados);
+  return true;
+}
+
 async function enviar() {
   if (!sb || !U) return;
+  if (!lido && !await ler()) { if (situacao !== 'erro') { situacao = 'erro'; aoMudar(); } return; }
+  if (!U) return;
   const { error } = await sb.from(TABELA).upsert({ user_id: U.id, dados: E.progresso(), atualizado: new Date().toISOString() });
   const antes = situacao;
   situacao = error ? 'erro' : 'dentro';
@@ -130,11 +142,11 @@ async function sair() {
 
 function baixarDados() {
   const dados = {
-    jogo: 'Eel.grid', exportado: new Date().toISOString(),
+    jogo: 'Sloth.invest', exportado: new Date().toISOString(),
     conta: U ? { id: U.id, email: U.email || null, nome: nomeUsuario() || null, provedor: U.app_metadata?.provider || null, criada: U.created_at || null } : null,
     progresso: E.progresso(),
   };
-  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' })), download: 'eel-grid-meus-dados.json' });
+  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' })), download: 'sloth-invest-meus-dados.json' });
   document.body.append(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
@@ -167,7 +179,7 @@ export async function emitirCertificado(nome) {
   await enviar();
   let C;
   try { C = await carregarAjudanteCert(); } catch { throw Object.assign(new Error('rede'), { motivo: 'rede' }); }
-  const cert = await C.emitir(sb, 'grid', nome);
+  const cert = await C.emitir(sb, JOGO, nome);
   return { ...cert, qr: C.qrSvg(cert.codigo, { alt: L(`QR code para validar o certificado ${cert.codigo}`, `QR code to verify certificate ${cert.codigo}`) }) };
 }
 
@@ -226,8 +238,8 @@ export function abrirConta() {
       h('p', {}, L('Conectado como', 'Signed in as'), ' ', h('b', {}, nomeUsuario() || '—'), U.app_metadata?.provider ? ` (${NOME_PROV[U.app_metadata.provider] || U.app_metadata.provider})` : ''),
       estado,
       h('div', { class: 'acoes esq' },
-        h('button', { class: 'btn branco mini', type: 'button', onclick: async () => { await sair(); anunciar(L('Você saiu.', 'You signed out.')); fechar(); } }, L('Sair', 'Sign out')),
-        h('button', { class: 'btn branco mini', type: 'button', onclick: baixarDados }, L('Baixar meus dados', 'Download my data'))),
+        h('button', { class: 'btn cru mini', type: 'button', onclick: async () => { await sair(); anunciar(L('Você saiu.', 'You signed out.')); fechar(); } }, L('Sair', 'Sign out')),
+        h('button', { class: 'btn cru mini', type: 'button', onclick: baixarDados }, L('Baixar meus dados', 'Download my data'))),
       h('hr'), aviso, apagar);
     return;
   }
@@ -240,7 +252,7 @@ export function abrirConta() {
   provedoresAtivos().then(at => {
     // Se não deu para saber quais estão ligados, mostra os três; o Supabase avisa se algum não estiver.
     const provs = at && at.length ? at : NUVEM.provedores;
-    lista.replaceChildren(...provs.map(p => h('button', { class: `btn creme provedor prov-${p}`, type: 'button', onclick: async e => {
+    lista.replaceChildren(...provs.map(p => h('button', { class: `btn cru provedor prov-${p}`, type: 'button', onclick: async e => {
       const b = e.currentTarget; b.disabled = true;
       try { await entrar(p); } catch { b.disabled = false; anunciar(L('Não deu para entrar agora.', 'Could not sign in right now.')); }
     } }, MARCAS[p](), L(`Entrar com ${NOME_PROV[p]}`, `Sign in with ${NOME_PROV[p]}`))));

@@ -1,4 +1,4 @@
-// Auditoria de acessibilidade do Eel.grid: axe-core (WCAG 2.0, 2.1 e 2.2, A e AA, mais boas práticas) em todas
+// Auditoria de acessibilidade do Sloth.invest: axe-core (WCAG 2.0, 2.1 e 2.2, A e AA, mais boas práticas) em todas
 // as telas (início, mundo, caderno, selos, certificado, revisão, diagnóstico, projeto final, cada tipo de pergunta e os
 // dez tipos de bancada), no computador (1280 × 900), no iPhone 13 e em 320 px, em português e inglês; também confere
 // rolagem lateral, alvos de toque de pelo menos 24 px e o modo sem movimento. O jogo só entra com zero problemas.
@@ -35,12 +35,14 @@ const ULTIMA = C.ordem[C.ordem.length - 1];
 let problemas = 0;
 async function auditar(p, nome) {
   await p.waitForTimeout(250);
+  // as barras fixas cobrem parte de um botão conforme a rolagem; para medir os alvos, elas entram no fluxo da página
+  await p.evaluate(() => document.querySelectorAll('.topo, .foco-topo, .piso').forEach(e => { e.style.position = 'static'; }));
   await p.addScriptTag({ content: AXE });
   const r = await p.evaluate(() => axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
   const extra = await p.evaluate(() => {
     const out = [];
     if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`rolagem lateral (${document.documentElement.scrollWidth}px)`);
-    document.querySelectorAll('a, button, select, input:not(.visualmente-oculto), label.ficha, label.gaveta-op, label.regra, label.cz').forEach(el => {
+    document.querySelectorAll('a, button, select, input:not(.visualmente-oculto), label.ficha, label.gaveta-op, label.pl-op > span, label.fam, label.cz').forEach(el => {
       const q = el.getBoundingClientRect(), cs = getComputedStyle(el);
       if (!q.width || !q.height || cs.visibility === 'hidden' || el.closest('p, li.cap-tit, dd, .cert-verifique')) return;
       if (q.width < 24 || q.height < 24) out.push(`alvo pequeno (${Math.round(q.width)}×${Math.round(q.height)}): ${(el.textContent || el.getAttribute('aria-label') || el.className).trim().slice(0, 40)}`);
@@ -57,8 +59,8 @@ const telas = [['computador', { viewport: { width: 1280, height: 900 } }], ['iPh
 for (const [rot, disp] of telas) {
   for (const lang of ['pt', 'en']) {
     const ctx = await b.newContext({ ...disp, bypassCSP: true, locale: lang === 'pt' ? 'pt-BR' : 'en-GB', reducedMotion: lang === 'pt' ? 'reduce' : 'no-preference' });
-    // a 404 usa caminhos absolutos (/eel-grid/...), como no GitHub Pages; aqui o servidor serve o repositório na raiz
-    await ctx.route(/\/eel-grid\//, r => r.continue({ url: r.request().url().replace('/eel-grid/', '/') }));
+    // a 404 usa caminhos absolutos (/sloth-invest/...), como no GitHub Pages; aqui o servidor serve o repositório na raiz
+    await ctx.route(/\/sloth-invest\//, r => r.continue({ url: r.request().url().replace('/sloth-invest/', '/') }));
     const p = await ctx.newPage(); p.setDefaultTimeout(8000);
     await p.addInitScript(([s, l, k]) => { if (!localStorage.getItem(k)) { localStorage.setItem(k, s); localStorage.setItem('code-fauna-idioma', l); } }, [JSON.stringify(SEMENTE), lang, CHAVE]);
     const n = t => `${rot} ${lang} · ${t}`;
@@ -69,13 +71,13 @@ for (const [rot, disp] of telas) {
     await ir('#/mundo/7'); await auditar(p, n('mundo aberto'));
     await ir('#/diario'); await auditar(p, n('caderno'));
     await ir('#/conquistas'); await auditar(p, n('selos'));
-    for (const r of ['oficina', 'poraque', 'regras']) { await ir(`#/${r}`); await auditar(p, n(r)); }
+    for (const r of ['oficina', 'especie', 'regras']) { await ir(`#/${r}`); await auditar(p, n(r)); }
     await ir('#/certificado'); await auditar(p, n('certificado'));
     await ir('#/revisao'); await auditar(p, n('revisão'));
     await ir('#/diagnostico'); await auditar(p, n('já sei um pouco'));
     await ir('#/projeto'); await auditar(p, n('projeto final'));
-    // o projeto passo a passo: escolhe a comunidade e abre o primeiro passo
-    await p.locator('.comunidades label').first().click(); await p.locator('.piso-botoes .btn').last().click(); await p.locator('.foco-corpo').waitFor(); await auditar(p, n('projeto final, passo 1'));
+    // o projeto passo a passo: escolhe a família e abre o primeiro passo
+    await p.locator('.familias label').first().click(); await p.locator('.piso-botoes .btn').last().click(); await p.locator('.foco-corpo').waitFor(); await auditar(p, n('projeto final, passo 1'));
     // o projeto ainda fechado: tira uma missão do estado e volta com ela depois
     const marcar = v => p.evaluate(([k, id, v]) => { const e = JSON.parse(localStorage.getItem(k)); e.missoes[id].concluida = v; localStorage.setItem(k, JSON.stringify(e)); }, [CHAVE, ULTIMA, v]);
     await marcar(false); await ir('#/projeto'); await auditar(p, n('projeto fechado'));

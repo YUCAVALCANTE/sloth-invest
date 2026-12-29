@@ -1,4 +1,4 @@
-// Eel.grid: peças de tela (HTML e SVG sem innerHTML; o texto do conteúdo nunca vira HTML).
+// Sloth.invest: peças de tela (HTML e SVG sem innerHTML; o texto do conteúdo nunca vira HTML).
 import { t, tx, L } from './i18n.js';
 
 export function h(tag, attrs = {}, ...filhos) {
@@ -62,20 +62,22 @@ export function ricoBlocos(o, attrs = {}) {
   return el;
 }
 
-const QUEM = { eel: 'quemEel', cica: 'quemCica', tuim: 'quemTuim', jacana: 'quemJacana' };
-export const nomeQuem = q => t(QUEM[q] || 'quemEel');
-export const BICHOS = { eel: [600, 302], cica: [320, 480], tuim: [270, 310], jacana: [390, 430] };
+const QUEM = { sloth: 'quemSloth', ze: 'quemZe', anta: 'quemAnta' };
+export const nomeQuem = q => t(QUEM[q] || 'quemSloth');
+export const BICHOS = { sloth: [840, 924], ze: [572, 702], anta: [650, 715] };
 export const bicho = (q, classe = '') => h('img', { class: `bicho bicho-${q} ${classe}`, src: `img/${q}.webp`, alt: '', width: BICHOS[q][0], height: BICHOS[q][1] });
-// Fala de um personagem: o retrato em disco de metal e a fala ao lado, numa chapa presa por um fio
+// Fala de um personagem: o retrato em roda de crochê e a fala ao lado
 export function fala(quem, ...conteudo) {
-  const q = QUEM[quem] ? quem : 'eel';
-  return h('div', { class: `fala fala-${q}` }, h('img', { class: 'fala-ret', src: `img/retrato-${q}.webp`, alt: '', width: 200, height: 200 }), h('div', { class: 'fala-papel' }, h('p', { class: 'fala-quem' }, nomeQuem(q)), ...conteudo));
+  const q = QUEM[quem] ? quem : 'sloth';
+  return h('div', { class: `fala fala-${q}` }, h('img', { class: 'fala-ret', src: `img/retrato-${q}.webp`, alt: '', width: 280, height: 280 }), h('div', { class: 'fala-papel' }, h('p', { class: 'fala-quem' }, nomeQuem(q)), ...conteudo));
 }
 export const numeroBR = n => String(n).replace('.', L(',', '.'));
-// o móbile de um mundo: parado e cinza (fechado), em cor (aberto) ou girando de leve (pronto)
-export const mundo = (n, estado = 'pronto', classe = '') => h('img', { class: `mundo-mob ${estado} ${classe}`, src: `img/mundo-${String(n).padStart(2, '0')}.webp`, alt: '', width: 370, height: 336, decoding: 'async' });
+// o quadrado de um mundo: ainda novelo (fechado), na agulha (aberto) ou terminado (pronto)
+export const mundo = (n, estado = 'pronto', classe = '') => { const nn = String(n).padStart(2, '0'), nov = estado === 'fechado'; return h('img', { class: `quadro ${estado} ${classe}`, src: `img/${nov ? 'novelo' : 'mundo'}-${nn}${estado === 'aberto' ? '-obra' : ''}.webp`, alt: '', width: nov ? 330 : 420, height: nov ? 300 : 420, decoding: 'async' }); };
+// tabela de leitura: a primeira coluna é o nome da linha
+export const tabela = (cab, ls, rotulo) => h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': rotulo }, h('table', { class: 'tab-papel' }, h('caption', {}, rotulo), h('thead', {}, h('tr', {}, cab.map(c => (c ? h('th', { scope: 'col' }, c) : h('td', {}))))), h('tbody', {}, ls.map(l => h('tr', {}, l.map((c, i) => h(i ? 'td' : 'th', i ? {} : { scope: 'row' }, c)))))));
 
 export const rodape = () => h('footer', { class: 'rodape' }, h('p', {}, t('rodape')),
   h('p', { class: 'links' }, h('a', { href: '/code-fauna/' }, L('Todos os jogos da Code Fauna', 'All Code Fauna games')), h('a', { href: L('ementa/', 'ementa/?lang=en') }, t('ementa')),
-    h('a', { href: '#/poraque' }, t('poraque')), h('a', { href: '#/regras' }, t('regras')), h('a', { href: 'https://github.com/YUCAVALCANTE/eel-grid' }, t('codigo')),
+    h('a', { href: '#/especie' }, t('especie')), h('a', { href: '#/regras' }, t('regras')), h('a', { href: 'https://github.com/YUCAVALCANTE/sloth-invest' }, t('codigo')),
     h('a', { href: '/code-fauna/privacidade/' }, t('privacidade')), h('a', { href: '/code-fauna/termos/' }, t('termosUso'))));

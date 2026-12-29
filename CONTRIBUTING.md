@@ -18,11 +18,11 @@
 
 - Todo texto em português e inglês. Linguagem simples; termo técnico explicado na hora.
 - Conta refeita em `testes/contas.mjs`: na bancada, o cenário inicial não cumpre as metas e a solução cumpre todas.
-- Tarifa, lei, norma e primeiros socorros só com fonte oficial e data, em `js/jogo/parametros.js`.
-- Segurança: nenhuma missão pede para mexer em instalação de verdade. Decisão perigosa interrompe a simulação, mostra o risco e nunca vira piada. Sem indicação de marca nem promessa de economia.
-- Nenhuma empresa, marca ou pessoa real.
-- O Eel é um *Electrophorus voltai*: expressões novas partem do mesmo desenho, em `ferramentas/arte/bichos.py`.
+- Imposto, garantia, taxa e norma só com fonte e data, em `js/jogo/parametros.js`.
+- Nunca recomendar produto, instituição ou estratégia. Resultado de simulação é faixa, não promessa.
+- Nenhuma empresa, banco, fundo ou pessoa real nas missões.
+- A Sloth é uma *Bradypus torquatus* de crochê: expressões novas partem do mesmo desenho, em `ferramentas/arte/`.
 
-O currículo segue o [GDD do Eel.grid](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/eel-grid.md).
+O currículo segue o [GDD do Sloth.invest](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/sloth-invest.md).
 
 Ao contribuir, você concorda em licenciar o código sob AGPL-3.0 e o conteúdo sob CC BY-NC-SA 4.0.

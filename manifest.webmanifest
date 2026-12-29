@@ -1,16 +1,29 @@
 {
-  "name": "Eel.grid · Code Fauna",
-  "short_name": "Eel.grid",
-  "description": "Energia elétrica do zero, num jogo gratuito com o Eel, um poraquê.",
+  "name": "Sloth.invest · Code Fauna",
+  "short_name": "Sloth.invest",
+  "description": "Investimentos do zero, num jogo gratuito com a Sloth, uma preguiça de crochê.",
   "lang": "pt-BR",
-  "start_url": "/eel-grid/",
-  "scope": "/eel-grid/",
+  "start_url": "/sloth-invest/",
+  "scope": "/sloth-invest/",
   "display": "standalone",
-  "background_color": "#1c3033",
-  "theme_color": "#1c3033",
+  "background_color": "#efe3c6",
+  "theme_color": "#2b4424",
   "icons": [
-    {"src": "img/icone-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "img/icone-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
