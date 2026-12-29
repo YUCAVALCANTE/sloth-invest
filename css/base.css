@@ -1,0 +1,67 @@
+/* Eel.grid: o que o jogo, a ementa, as aulas e a 404 têm em comum. Parede de reboco, chapas de metal pintado, rebites, fios e sombra.
+   As peças com relevo (botões, opções, placas) são imagens de nove fatias feitas por ferramentas/arte/pecas.py. */
+@font-face { font-family: Jost; font-weight: 500; src: url(../fontes/jost-latin-500-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Jost; font-weight: 700; src: url(../fontes/jost-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 400; src: url(../fontes/atkinson-hyperlegible-next-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 700; src: url(../fontes/atkinson-hyperlegible-next-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+:root { --chapa: #fbf8ee; --chapa2: #ece7d8; --linha: #cbc6b6; --tinta: #1f3336; --texto: #2b3a3c; --suave: #51605f; --laranja: #ab3d0c; --amarelo: #f2b522; --verde: #3f6a22; --falha: #8c3b22; --ferro: #23282a; --parede: #e6e1d3;
+  --tit: Jost, 'Century Gothic', Futura, sans-serif; color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; scroll-padding: 90px 0 110px; }
+html.texto-maior { font-size: 125%; }
+html.contraste { --texto: #0f1a1b; --suave: #26302f; --laranja: #7d2a05; --linha: #6d6a5f; --chapa: #fff; }
+body { margin: 0; overflow-x: clip; background: var(--parede) url(../img/parede.webp) 0 0 / 512px; color: var(--texto); font: 400 1rem/1.55 'Atkinson Hyperlegible Next', system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3 { font-family: var(--tit); font-weight: 700; line-height: 1.14; letter-spacing: -.01em; color: var(--tinta); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.4rem); } h2 { font-size: 1.45rem; }
+p { margin: .6em 0; } a { color: var(--laranja); text-underline-offset: .15em; } img, svg { max-width: 100%; height: auto; } button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid #0f4c5c; outline-offset: 2px; box-shadow: 0 0 0 6px #fbf8ee; border-radius: 4px; }
+h1:focus, h1:focus-visible, main:focus-visible { outline: none; box-shadow: none; }
+.visualmente-oculto { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: absolute; left: -999px; top: 0; z-index: 50; background: var(--chapa); padding: .7rem 1rem; } .pular:focus { left: 8px; top: 8px; }
+.small, small { font-size: .88rem; } .small, .sub { color: var(--suave); } .lead { font-size: 1.12rem; } .acoes { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1rem 0 1rem -9px; }
+
+/* topo: viga de aço pintada na cor da água do igapó */
+.topo, .foco-topo { position: sticky; top: 0; z-index: 20; background: linear-gradient(#2c484c, #1c3033 70%, #16272a); box-shadow: inset 0 1px 0 #ffffff33, 0 9px 14px -6px #1a252688; }
+.topo-in { max-width: 1240px; margin: auto; padding: .35rem clamp(.7rem, 2.5vw, 1.5rem); min-height: 58px; display: flex; align-items: center; gap: .8rem; }
+.voltar-cf { color: #fbf8ee; font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 .4rem; white-space: nowrap; } .voltar-cf .vt { margin-left: .3rem; } .voltar-cf:hover { text-decoration: underline; }
+.marca { font: 700 1.5rem/1.2 var(--tit); color: #ffb27d; text-decoration: none; margin-right: auto; padding: 0 .3rem; letter-spacing: -.02em; }
+.topo-acoes { display: flex; align-items: center; gap: .45rem; } .topo :focus-visible, .foco-topo :focus-visible { outline-color: #f2b522; box-shadow: none; }
+.lang { display: flex; border: 2px solid #c9d2d0; border-radius: 5px; overflow: hidden; } .lang button, .lang a, .lang span { background: none; border: 0; color: #fbf8ee; font-weight: 700; font-size: .85rem; min-width: 40px; min-height: 36px; cursor: pointer; display: grid; place-items: center; text-decoration: none; }
+.lang [aria-pressed=true], .lang [aria-current] { background: #f2b522; color: #1f3336; }
+.topo .botao-icone, .topo .conta-btn, .topo-acoes > button { background: none; border: 0; color: #fbf8ee; min-width: 44px; min-height: 44px; border-radius: 6px; cursor: pointer; display: inline-grid; place-items: center; font-weight: 700; } .topo .ico { width: 24px; height: 24px; }
+
+/* chapa branca presa por dois fios, com rebites nos cantos e sombra na parede */
+.papel, .caderno { position: relative; background: linear-gradient(135deg, #fffdf6, var(--chapa) 45%, #f4efe1); border-radius: 7px; padding: clamp(2.3rem, 3.6vw, 2.9rem) clamp(1.1rem, 3.6vw, 2.6rem) clamp(1.2rem, 3vw, 2.1rem); box-shadow: 0 0 0 1px #d9d3c1, 1.5px 2.5px 0 1px #a39d8b, 14px 24px 30px -6px #1a25264d; margin: 0 0 2.6rem; }
+/* dois fios com ilhós: a primeira chapa pende de um trilho preso na parede; as seguintes, da chapa de cima; a tela focada, da viga do topo */
+.papel::before, .caderno::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 30px); height: calc(2.6rem + 30px); pointer-events: none; background: url(../img/ilhos.webp) 5px 100% / 24px 24px no-repeat, url(../img/ilhos.webp) calc(100% - 5px) 100% / 24px 24px no-repeat, linear-gradient(var(--ferro), var(--ferro)) 16px 0 / 2px calc(100% - 12px) no-repeat, linear-gradient(var(--ferro), var(--ferro)) calc(100% - 16px) 0 / 2px calc(100% - 12px) no-repeat; } .caderno::before { height: 5rem; }
+:not(.papel) + .papel:not(.sem-trilho)::after, .papel:first-child::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: calc(100% + 2.6rem - 8px); height: 9px; border-radius: 5px; background: linear-gradient(#77878a, #23282a 55%); box-shadow: 9px 15px 7px #1a252633; }
+.kicker { font: 500 .98rem/1.3 var(--tit); color: var(--laranja); margin: 0 0 .35rem; } .slogan { font: 700 1.5rem/1.25 var(--tit); color: var(--laranja); margin: 0 0 .3rem; }
+.pagina { max-width: 880px; margin: 0 auto; padding: 1.4rem clamp(.8rem, 3vw, 1.5rem) 0; } .pagina.larga { max-width: 1100px; } .pagina > .papel:first-child { margin-top: 2.6rem; } .pagina > .papel:nth-child(2) { margin-top: 3.4rem; }
+.voltar { display: inline-flex; align-items: center; min-height: 40px; font-weight: 700; text-decoration: none; color: var(--tinta); } .voltar:hover { text-decoration: underline; }
+
+/* botões de chapa pintada com rebite */
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 58px; padding: .1rem 1rem .35rem; border: 16px solid #0000; border-width: 10px 18px 14px; border-image: url(../img/btn-branco.webp) 40 fill / 28px / 0; font: 700 1.1rem/1.1 var(--tit); color: var(--tinta); text-decoration: none; cursor: pointer; background: none; transition: transform .12s; }
+.btn.laranja { border-image-source: url(../img/btn-laranja.webp); color: #fff; text-shadow: 0 1px 2px #5e2307, 0 0 7px #8c3006; } .btn.amarelo { border-image-source: url(../img/btn-amarelo.webp); }
+.btn.grande { font-size: 1.32rem; min-height: 70px; padding-inline: 1.5rem; } .btn.mini { font-size: 1rem; min-height: 52px; padding: 0 .3rem .25rem; }
+.btn:hover { transform: rotate(-.8deg) translateY(-1px); } .btn:active { transform: translateY(2px); } .btn:disabled { opacity: .55; cursor: default; transform: none; }
+
+/* quem fala: retrato em disco de metal e a fala presa a ele por uma haste */
+.fala { display: grid; grid-template-columns: 96px 1fr; gap: 1.5rem; margin: 1.2rem 0; align-items: start; } .fala-ret { width: 96px; }
+.fala-papel { position: relative; background: linear-gradient(135deg, #2f4a4d, #1f3336 60%); border-radius: 7px; box-shadow: 1.5px 2.5px 0 #0f1a1b, 10px 16px 18px -6px #1a252666; color: #fbf8ee; padding: .85rem 1.2rem .9rem; } .fala-papel::before { content: ''; position: absolute; left: -24px; top: 38px; width: 24px; height: 3px; background: var(--ferro); } .fala-papel > * { margin: .2rem 0; } .fala-quem { font: 700 1.05rem/1.2 var(--tit); color: #ffcf5a; }
+.lembrete { display: block; border: solid #0000; border-width: 14px 22px 20px; border-image: url(../img/opc-sel.webp) 40 fill / 32px; background: #f2b522 padding-box; color: #16272a; padding: .1rem .3rem .45rem; font-size: .97rem; line-height: 1.42; margin: 1rem -9px; } .lembrete b { color: #3b2600; }
+
+/* tabelas, etiquetas e notas */
+.tab-rolagem { overflow: auto; max-height: 420px; margin: 1rem 0; } .tab-papel { border-collapse: collapse; width: 100%; font-size: .97rem; font-variant-numeric: tabular-nums; } .tab-papel caption { text-align: left; font-weight: 700; padding: .3rem 0; }
+.tab-papel th, .tab-papel td { padding: .42rem .6rem; border-bottom: 1px solid var(--linha); text-align: right; } .tab-papel th:first-child, .tab-papel td:first-child { text-align: left; } .tab-papel thead th { background: var(--tinta); color: #fbf8ee; font: 500 .95rem/1.2 var(--tit); position: sticky; top: 0; }
+.recibos { display: flex; flex-wrap: wrap; gap: 1.2rem 1rem; margin: 1.2rem 0; } .recibo { position: relative; background: var(--tinta); color: #fbf8ee; border-radius: 4px; padding: .6rem 1.1rem .6rem 2.1rem; display: grid; box-shadow: 1px 2px 0 #0f1a1b, 6px 10px 12px -4px #1a252666; } .recibo::before { content: ''; position: absolute; left: .75rem; top: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--parede); box-shadow: inset 1px 2px 2px #0009; } .recibo b { font-weight: 400; font-size: .92rem; } .recibo span { font: 700 1.25rem/1.2 var(--tit); color: #ffcf5a; }
+.nota-papel { border: 2px solid var(--tinta); border-radius: 4px; padding: .8rem 1.1rem; margin: 1rem 0; background: #fff; } .nota-tit { font: 700 1.05rem/1.3 var(--tit); color: var(--tinta); margin: 0 0 .3rem; } .nota-papel p { margin: .2rem 0; } .ficha-cat { border: 2px solid var(--tinta); border-radius: 4px; background: #fff; padding: .7rem 1.1rem; margin: 1rem 0; } .ficha-cat div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px solid var(--linha); } .ficha-cat div:last-child { border: 0; } .ficha-cat dd { margin: 0; font-weight: 700; text-align: right; }
+.rodape { width: 100vw; margin: 3rem calc(50% - 50vw) 0; padding: 1.4rem 1.2rem 2rem; text-align: center; font-size: .93rem; color: #f3eee0; background: linear-gradient(#22393c, #16272a); box-shadow: inset 0 5px 0 #0f1c1e; } .rodape p { max-width: 860px; margin: .5rem auto; } .rodape .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 1.2rem; } .rodape a { color: #fff; min-height: 32px; display: inline-flex; align-items: center; }
+/* fora do grande móbile, o fio de cada peça sai de um rebite */
+.papel .mundo-mob, .caderno .mundo-mob, .projeto-em img, .aula-capa img, .indice img { background: url(../img/ilhos.webp) 48.5% 0 / 14px no-repeat; }
+/* o móbile de um mundo: cinza e parado, em cor, ou balançando */
+.mundo-mob { display: block; transform-origin: 48.6% 0; } .mundo-mob.fechado { filter: grayscale(1) contrast(.72) brightness(1.13); } .mundo-mob.pronto { animation: balanca 7s ease-in-out infinite; }
+@keyframes balanca { 0%, 100% { transform: rotate(-1.7deg); } 50% { transform: rotate(1.7deg); } }
+@media (max-width: 620px) { .topo-in { gap: .3rem; padding-inline: .4rem; } .voltar-cf .vt { display: none; } .voltar-cf { flex: none; font-size: 1.7rem; min-width: 40px; justify-content: center; } .marca { font-size: 1.3rem; } .lang button, .lang a, .lang span { min-width: 34px; } .fala { grid-template-columns: 62px 1fr; gap: 1rem; } .fala-ret { width: 62px; } .fala-papel { padding: .7rem .95rem; } .fala-papel::before { left: -16px; width: 16px; top: 28px; } .topo-acoes { gap: .15rem; } }
+@media (max-width: 380px) { .conta-btn .cb-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .marca { font-size: 1.15rem; padding: .15rem 0; } .topo .botao-icone { min-width: 38px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.sem-movimento *, .sem-movimento *::before, .sem-movimento *::after { animation: none !important; transition: none !important; }
