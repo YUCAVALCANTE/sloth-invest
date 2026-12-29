@@ -1,0 +1,175 @@
+{
+ "slug": "sloth-invest",
+ "nome": "Sloth.invest",
+ "num": 46,
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Yarn",
+   "nome_pt": "Novelo",
+   "ato": 1,
+   "missao": {
+    "pt": "Descobrir qual morador ainda **não deve investir**.",
+    "en": "Find out which resident **shouldn't invest yet**."
+   },
+   "sabe": {
+    "pt": "Ligar cada objetivo a um **prazo**, calcular a **reserva** e decidir o que vem antes de investir.",
+    "en": "Link each goal to a **timeframe**, work out the **reserve** and decide what comes before investing."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Loop",
+   "nome_pt": "Laço",
+   "ato": 1,
+   "missao": {
+    "pt": "Comparar quem **começou cedo** com quem **pôs mais dinheiro**.",
+    "en": "Compare who **started early** with who **put in more money**."
+   },
+   "sabe": {
+    "pt": "Calcular **juros compostos**, descontar a **inflação** e comparar em poder de compra.",
+    "en": "Work out **compound interest**, take off **inflation** and compare purchasing power."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Tension",
+   "nome_pt": "Tensão",
+   "ato": 1,
+   "missao": {
+    "pt": "Mostrar à Dona Anta o **risco de não oscilar**.",
+    "en": "Show Dona Anta the **risk of not swinging**."
+   },
+   "sabe": {
+    "pt": "Separar risco de **mercado, crédito, liquidez e inflação** e distinguir querer de poder arriscar.",
+    "en": "Tell **market, credit, liquidity and inflation** risk apart, and wanting to risk from being able to."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Chain",
+   "nome_pt": "Corrente",
+   "ato": 2,
+   "missao": {
+    "pt": "Escolher entre duas ofertas com **nomes parecidos**.",
+    "en": "Choose between two offers with **similar names**."
+   },
+   "sabe": {
+    "pt": "Comparar **Tesouro, CDB, LCI e debênture** pela taxa líquida, prazo, garantia e emissor, e entender a **marcação a mercado**.",
+    "en": "Compare **Treasury bonds, CDBs, LCIs and debentures** by net rate, term, guarantee and issuer, and understand **mark-to-market**."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Branch",
+   "nome_pt": "Galho",
+   "ato": 2,
+   "missao": {
+    "pt": "Ler uma empresa fictícia **em uma página**.",
+    "en": "Read a fictional company **on one page**."
+   },
+   "sabe": {
+    "pt": "Ler **lucro, dividendo, P/L** e distinguir bom negócio de bom preço.",
+    "en": "Read **profit, dividend, P/E** and tell a good business from a good price."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Basket",
+   "nome_pt": "Cesto",
+   "ato": 2,
+   "missao": {
+    "pt": "Descobrir o que há **dentro** de um fundo de nome bonito.",
+    "en": "Find out what's **inside** a fund with a pretty name."
+   },
+   "sabe": {
+    "pt": "Ler a **lâmina** de um fundo, entender **cota, ETF e fundo imobiliário** e achar a composição real.",
+    "en": "Read a fund's **factsheet**, understand **units, ETFs and property funds** and find the real holdings."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Far Woods",
+   "nome_pt": "Mata distante",
+   "ato": 2,
+   "missao": {
+    "pt": "Separar o **ganho do investimento** do **ganho do câmbio**.",
+    "en": "Separate the **investment gain** from the **currency gain**."
+   },
+   "sabe": {
+    "pt": "Calcular o efeito do **câmbio** à parte e descrever para que servem **PGBL, VGBL** e as alternativas.",
+    "en": "Work out the **currency** effect separately and describe what **PGBL, VGBL** and alternatives are for."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Pattern",
+   "nome_pt": "Padrão",
+   "ato": 3,
+   "missao": {
+    "pt": "Encontrar cinco fundos que são **quase a mesma coisa**.",
+    "en": "Spot five funds that are **almost the same thing**."
+   },
+   "sabe": {
+    "pt": "Medir a **exposição real**, reconhecer o que cai junto e **rebalancear**.",
+    "en": "Measure **real exposure**, recognise what falls together and **rebalance**."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Scissors",
+   "nome_pt": "Tesoura",
+   "ato": 3,
+   "missao": {
+    "pt": "Descobrir quanto da manta **ficou na tesoura**.",
+    "en": "Find out how much of the blanket **stayed in the scissors**."
+   },
+   "sabe": {
+    "pt": "Calcular **taxas e impostos** em muitos anos, com a data da regra, e perguntar quem ganha com a venda.",
+    "en": "Work out **fees and taxes** over many years, with the date of the rule, and ask who profits from the sale."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Storm",
+   "nome_pt": "Tempestade",
+   "ato": 3,
+   "missao": {
+    "pt": "Atravessar **dois anos ruins** sem desfazer a manta por susto.",
+    "en": "Get through **two bad years** without unravelling the blanket in fright."
+   },
+   "sabe": {
+    "pt": "Reconhecer **manada, âncora e excesso de confiança** e decidir por uma regra escrita antes.",
+    "en": "Recognise **herding, anchoring and overconfidence** and decide by a rule written beforehand."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Label",
+   "nome_pt": "Etiqueta",
+   "ato": 4,
+   "missao": {
+    "pt": "Conferir uma oferta **de ponta a ponta**.",
+    "en": "Check an offer **from end to end**."
+   },
+   "sabe": {
+    "pt": "Verificar o **registro na CVM**, ler o documento e pedir por escrito o que falta.",
+    "en": "Check the **CVM register**, read the document and ask in writing for what's missing."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "Blanket",
+   "nome_pt": "Manta",
+   "ato": 4,
+   "missao": {
+    "pt": "Escrever a **política de investimento** que uma família consegue seguir.",
+    "en": "Write the **investment policy** a family can actually follow."
+   },
+   "sabe": {
+    "pt": "Juntar objetivos, limites, custos, faixa de resultados e revisão em **uma página**.",
+    "en": "Bring goals, limits, costs, a range of results and review together on **one page**."
+   }
+  }
+ ]
+}

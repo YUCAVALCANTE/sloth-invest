@@ -1,0 +1,63 @@
+/* Sloth.invest: o que o jogo, a ementa, as aulas e a 404 têm em comum. Tudo é tecido: parede de tricô cru, papel com barra de crochê,
+   botões de lã e fios. As peças com relevo são imagens de nove fatias feitas por ferramentas/arte/pecas.js. */
+@font-face { font-family: Mali; font-weight: 600; src: url(../fontes/mali-latin-600-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Mali; font-weight: 700; src: url(../fontes/mali-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Andika; font-weight: 400; src: url(../fontes/andika-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Andika; font-weight: 700; src: url(../fontes/andika-latin-700-normal.woff2) format('woff2'); font-display: swap; }
+:root { --papel: #fffaf0; --cru: #efe3c6; --linha: #dccba6; --mata: #2b4424; --telha: #9c3d1c; --mostarda: #d0982f; --azul: #4a6270; --texto: #33291f; --tinta: #2b2118; --suave: #5d5140; --falha: #8f2f1a; --certo: #35522f; --parede: #ddd5c5; --foco: #1f4e79;
+  --tit: Mali, 'Comic Neue', 'Trebuchet MS', sans-serif; --som: 0 12px 16px -8px #33291f66; color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; scroll-padding: 90px 0 110px; }
+html.texto-maior { font-size: 125%; }
+html.contraste { --texto: #17110b; --tinta: #0f0a06; --suave: #33291f; --telha: #74260b; --linha: #7a6a4c; --papel: #fff; }
+body { margin: 0; overflow-x: clip; background: var(--parede) url(../img/parede.webp) 0 0 / 240px; color: var(--texto); font: 400 1rem/1.58 Andika, 'Trebuchet MS', system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3 { font-family: var(--tit); font-weight: 700; line-height: 1.2; color: var(--mata); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.25rem); } h2 { font-size: 1.4rem; } h3 { font-size: 1.14rem; }
+p { margin: .6em 0; } a { color: var(--telha); text-underline-offset: .15em; } img, svg { max-width: 100%; height: auto; } button, input, select, textarea { font: inherit; color: inherit; } dl { margin: 0; } em { font-style: italic; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; box-shadow: 0 0 0 6px #fffaf0; border-radius: 6px; }
+h1:focus, h1:focus-visible, main:focus-visible { outline: none; box-shadow: none; }
+.visualmente-oculto { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: absolute; left: -999px; top: 0; z-index: 50; background: var(--papel); padding: .7rem 1rem; } .pular:focus { left: 8px; top: 8px; }
+.small, small { font-size: .88rem; } .small, .sub { color: var(--suave); } .lead { font-size: 1.1rem; } .acoes { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1rem 0; }
+
+/* topo: faixa de tricô verde com bico de crochê mostarda embaixo */
+.topo, .foco-topo { position: sticky; top: 0; z-index: 20; background: #2b4424 url(../img/tecido.webp) 0 0 / 240px; filter: drop-shadow(0 5px 5px #33291f55); }
+.topo::after, .foco-topo::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 3px); height: 16px; background: url(../img/barra.webp) 0 0 / auto 16px repeat-x; pointer-events: none; }
+.topo-in { max-width: 1240px; margin: auto; padding: .3rem clamp(.7rem, 2.5vw, 1.5rem); min-height: 56px; display: flex; align-items: center; gap: .8rem; }
+.voltar-cf { color: #fffaf0; font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 .4rem; white-space: nowrap; } .voltar-cf .vt { margin-left: .3rem; } .voltar-cf:hover { text-decoration: underline; }
+.marca { font: 700 1.4rem/1.2 var(--tit); color: #f6cf80; text-decoration: none; margin-right: auto; padding: 0 .3rem; min-height: 32px; display: inline-flex; align-items: center; }
+.topo-acoes { display: flex; align-items: center; gap: .45rem; } .topo :focus-visible, .foco-topo :focus-visible { outline-color: #f6cf80; box-shadow: none; }
+.lang { flex: none; display: flex; border: 2px dashed #cfdcc4; border-radius: 12px; overflow: hidden; } .lang button { background: none; border: 0; color: #fffaf0; font-weight: 700; font-size: .85rem; min-width: 40px; min-height: 36px; cursor: pointer; } .lang [aria-pressed=true] { background: #f0cc79; color: var(--tinta); }
+.topo .botao-icone, .topo .conta-btn, .topo-acoes > button { background: none; border: 0; color: #fffaf0; min-width: 44px; min-height: 44px; border-radius: 8px; cursor: pointer; display: inline-grid; place-items: center; font-weight: 700; } .topo .conta-btn:not(.dentro) { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; } .topo .ico { width: 24px; height: 24px; } .inicial { width: 32px; height: 32px; border-radius: 50%; background: #f0cc79; color: var(--tinta); display: grid; place-items: center; }
+
+/* papel com barra de crochê em volta */
+.papel, .caderno { position: relative; border: 40px solid #0000; border-image: url(../img/papel.webp) 80 fill / 40px / 0 round; background: var(--papel) padding-box; padding: 0 clamp(0rem, 1.6vw, 1.2rem); margin: 0 0 1.6rem; filter: drop-shadow(0 9px 9px #33291f40); }
+.kicker { font: 600 .98rem/1.35 var(--tit); color: var(--telha); margin: 0 0 .35rem; } .slogan { font: 700 1.4rem/1.3 var(--tit); color: var(--telha); margin: 0 0 .3rem; }
+.pagina { max-width: 900px; margin: 0 auto; padding: 1.5rem clamp(.5rem, 2.4vw, 1.4rem) 0; } .pagina.larga { max-width: 1120px; }
+.voltar { display: inline-flex; align-items: center; min-height: 40px; font-weight: 700; text-decoration: none; color: var(--mata); background: var(--papel); border-radius: 20px; padding: 0 1.1rem 0 .9rem; margin-bottom: .8rem; box-shadow: 0 3px 5px #33291f40; outline: 2px dashed #7d9a72; outline-offset: -5px; } .voltar:hover { text-decoration: underline; } .voltar:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* botões de lã */
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; border: 15px solid #0000; border-image: url(../img/btn-cru.webp) 52 fill / 15px / 0 round; background: #e6dcc6 padding-box; font: 700 1.05rem/1.15 var(--tit); color: var(--tinta); text-decoration: none; cursor: pointer; padding: 0 .55rem; filter: drop-shadow(0 4px 3px #33291f4d); transition: transform .12s; }
+.btn.telha { border-image-source: url(../img/btn-telha.webp); background-color: #8f3717; color: #fff; text-shadow: 0 1px 3px #4a1604; } .btn.mostarda { border-image-source: url(../img/btn-mostarda.webp); background-color: #d9a845; }
+.btn.grande { font-size: 1.25rem; min-height: 66px; padding-inline: 1.1rem; } .btn.mini { font-size: .98rem; min-height: 48px; border-width: 13px; border-image-width: 13px; padding: 0 .2rem; }
+.btn:hover { transform: translateY(-2px); } .btn:active { transform: translateY(2px); } .btn:disabled { opacity: .55; cursor: default; transform: none; }
+
+/* quem fala: retrato em roda de crochê e a fala costurada */
+.fala { display: grid; grid-template-columns: 104px 1fr; gap: 1rem; margin: 1.2rem 0; align-items: start; } .fala-ret { width: 104px; filter: drop-shadow(0 5px 4px #33291f4d); }
+.fala-papel { position: relative; background: var(--cru); border-radius: 18px; padding: .9rem 1.3rem 1rem; outline: 2px dashed #a07c44; outline-offset: -7px; } .fala-papel::before { content: ''; position: absolute; left: -11px; top: 34px; width: 24px; height: 24px; background: var(--cru); transform: rotate(45deg); border-radius: 0 0 0 5px; z-index: -1; } .fala-papel > * { margin: .2rem 0; } .fala-quem { font: 700 1.05rem/1.2 var(--tit); color: var(--telha); }
+.lembrete { display: block; border: 24px solid #0000; border-image: url(../img/opc-sel.webp) 52 fill / 18px / 0 round; background: #fdeecb padding-box; padding: 0; margin: 1rem 0; font-size: .97rem; line-height: 1.48; }
+
+/* tabelas, etiquetas e notas */
+.tab-rolagem { overflow: auto; max-height: 460px; margin: 1rem 0; } .tab-papel { border-collapse: collapse; width: 100%; font-size: .96rem; font-variant-numeric: tabular-nums; line-height: 1.4; } .tab-papel caption { text-align: left; font-weight: 700; padding: .3rem 0; }
+.tab-papel th, .tab-papel td { padding: .45rem .6rem; border-bottom: 2px dotted #c4ad7c; text-align: right; } .tab-papel tbody th { font-weight: 400; } .tab-papel th:first-child, .tab-papel td:first-child { text-align: left; } .tab-papel thead th, .tab-papel thead td { background: var(--mata); color: #fffaf0; font: 600 .95rem/1.25 var(--tit); position: sticky; top: 0; z-index: 1; border: 0; }
+.recibos { display: flex; flex-wrap: wrap; gap: 1.5rem 1.1rem; margin: 1.7rem 0 1.2rem; } .recibo { position: relative; background: #fff; border-radius: 6px; padding: 1.15rem 1.1rem .6rem; display: grid; box-shadow: 0 1px 0 #cdb88a, var(--som); border: 1px solid #dccba6; } .recibo::before { content: ''; position: absolute; left: calc(50% - 5px); top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--papel); box-shadow: inset 0 1px 2px #33291faa; } .recibo::after { content: ''; position: absolute; left: calc(50% - 2px); top: -15px; width: 4px; height: 27px; border-radius: 2px; background: repeating-linear-gradient(160deg, #b5532f 0 3px, #8a3818 3px 5px); } .recibo b { font-weight: 400; font-size: .92rem; } .recibo span { font: 700 1.25rem/1.25 var(--tit); color: var(--telha); }
+.nota-papel, .ficha-cat { background: #fff; border-radius: 8px; border-left: 7px solid var(--mostarda); box-shadow: 0 1px 0 #cdb88a, var(--som); padding: .8rem 1.1rem; margin: 1rem 0 1.3rem; } .nota-tit { font: 700 1.05rem/1.3 var(--tit); color: var(--mata); margin: 0 0 .3rem; } .nota-papel p { margin: .2rem 0; } .ficha-cat div { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 2px dotted #c4ad7c; } .ficha-cat div:last-child { border: 0; } .ficha-cat dd { margin: 0; font-weight: 700; text-align: right; }
+.rodape { position: relative; width: 100vw; margin: 3.4rem calc(50% - 50vw) 0; padding: 1.7rem 1.2rem 2rem; text-align: center; font-size: .92rem; color: #fffaf0; background: #2b4424 url(../img/tecido.webp) 0 0 / 240px; } .rodape::before { content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 3px); height: 16px; background: url(../img/barra.webp) 0 0 / auto 16px repeat-x; transform: scaleY(-1); } .rodape p { max-width: 860px; margin: .5rem auto; } .rodape .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 1.2rem; } .rodape a { color: #fff; min-height: 32px; display: inline-flex; align-items: center; }
+/* o quadrado de um mundo */
+.quadro { display: block; } .quadro.fechado { object-fit: contain; }
+summary { cursor: pointer; font-weight: 700; min-height: 28px; }
+@media (max-width: 760px) { .papel, .caderno { border-width: 26px; border-image-width: 26px; } }
+@media (max-width: 620px) { .topo-in { gap: .3rem; padding-inline: .4rem; } .voltar-cf .vt { display: none; } .voltar-cf { flex: none; font-size: 1.7rem; min-width: 40px; justify-content: center; } .marca { font-size: 1.1rem; min-width: 0; } .lang button { min-width: 33px; padding: 0; } .fala { grid-template-columns: 1fr; gap: 0; } .fala-ret { width: 72px; margin: 0 0 -20px 10px; position: relative; z-index: 1; } .fala-papel { padding: 1.5rem 1.05rem .9rem; } .fala-papel::before { display: none; } .topo-acoes { gap: .15rem; } }
+@media (max-width: 380px) { .conta-btn .cb-tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .marca { font-size: 1.05rem; padding: .15rem 0; } .topo .botao-icone { min-width: 38px; } .btn.grande { font-size: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.sem-movimento *, .sem-movimento *::before, .sem-movimento *::after { animation: none !important; transition: none !important; }
