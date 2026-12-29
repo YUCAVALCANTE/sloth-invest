@@ -27,18 +27,18 @@ export function fios(itens, rotulo, { max } = {}) {
 function eixos(W, H, X0, Y0, lo, hi, y, anos, unX, ticks) {
   const vao = hi - lo, passo = [1, 2, 2.5, 5, 10].map(k => k * 10 ** Math.floor(Math.log10(vao / 3))).find(p => vao / p <= 4.6) || vao / 3, g = [];
   for (let v = Math.ceil(lo / passo) * passo; v <= hi + 1e-9; v += passo) g.push(s('path', { d: `M${X0} ${y(v)}H${W - 8}`, class: 'fg-grade' }), s('text', { x: X0 - 6, y: y(v) + 4, class: 'fg-n fim' }, curto(v)));
-  const n = ticks || Math.min(anos, 5); for (let k = 0; k <= n; k++) { const a = Math.round(anos * k / n); g.push(s('text', { x: k === n ? W - 6 : X0 + a / anos * (W - X0 - 14), y: Y0 + 18, class: `fg-n ${k === n ? 'fim' : 'meio'}` }, k === n ? `${a} ${unX}` : String(a))); }
+  const n = ticks || Math.min(anos, 5); for (let k = 0; k <= n; k++) { const a = Math.round(anos * k / n); g.push(s('text', { x: k === n ? W - 12 : X0 + a / anos * (W - X0 - 14), y: Y0 + 18, class: `fg-n ${k === n ? 'fim' : 'meio'}` }, k === n ? `${a} ${unX}` : String(a))); }
   g.push(s('path', { d: `M${X0} ${Y0}H${W - 8}`, class: 'fg-eixo' })); return g;
 }
 const UN = () => L('anos', 'years');
 // linhas: séries com o mesmo eixo de tempo. {nome, cor, pontos:[v0..vn]}
 export function linhas(series, rotulo, { unX = UN(), base0 = true } = {}) {
-  const W = 440, H = 250, X0 = 62, Y0 = 216, n = Math.max(...series.map(x => x.pontos.length)) - 1 || 1, todos = series.flatMap(x => x.pontos), hi = Math.max(...todos) * 1.06, min = Math.min(...todos), lo = base0 ? Math.min(0, min) : min - (hi - min) * .12, y = v => Y0 - (v - lo) / (hi - lo || 1) * 196, x = k => X0 + k / n * (W - X0 - 14);
+  const W = 440, H = 250, X0 = 78, Y0 = 216, n = Math.max(...series.map(x => x.pontos.length)) - 1 || 1, todos = series.flatMap(x => x.pontos), hi = Math.max(...todos) * 1.06, min = Math.min(...todos), lo = base0 ? Math.min(0, min) : min - (hi - min) * .12, y = v => Y0 - (v - lo) / (hi - lo || 1) * 196, x = k => X0 + k / n * (W - X0 - 14);
   return s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'figura', role: 'img', 'aria-label': rotulo }, eixos(W, H, X0, Y0, lo, hi, y, n, unX), series.map(q => { const d = `M${q.pontos.map((v, k) => `${x(k).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}`, u = q.pontos.length - 1; return q.fina ? s('path', { d, fill: 'none', stroke: COR[q.cor] || q.cor, 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }) : [la(d, COR[q.cor], 6), novelo(x(u), y(q.pontos[u]), 8, COR[q.cor])]; }));
 }
 // leque: de cada 10 futuros, 8 ficam entre as duas bordas; o fio do meio é o futuro comum
 export function leque(faixas, rotulo, { meta, posto } = {}) {
-  const W = 440, H = 250, X0 = 62, Y0 = 216, n = faixas.length - 1 || 1, hi = Math.max(...faixas.map(f => f[2]), meta || 0) * 1.06, y = v => Y0 - v / hi * 196, x = k => X0 + k / n * (W - X0 - 14), ponto = i => faixas.map((f, k) => `${x(k).toFixed(1)} ${y(f[i]).toFixed(1)}`);
+  const W = 440, H = 250, X0 = 78, Y0 = 216, n = faixas.length - 1 || 1, hi = Math.max(...faixas.map(f => f[2]), meta || 0) * 1.06, y = v => Y0 - v / hi * 196, x = k => X0 + k / n * (W - X0 - 14), ponto = i => faixas.map((f, k) => `${x(k).toFixed(1)} ${y(f[i]).toFixed(1)}`);
   return s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'figura', role: 'img', 'aria-label': rotulo }, eixos(W, H, X0, Y0, 0, hi, y, n, UN()), s('path', { d: `M${ponto(2).join('L')}L${ponto(0).reverse().join('L')}Z`, fill: '#d0982f', opacity: .34 }), s('path', { d: `M${ponto(2).join('L')}`, fill: 'none', stroke: '#8a6212', 'stroke-width': 2 }), s('path', { d: `M${ponto(0).join('L')}`, fill: 'none', stroke: '#8a6212', 'stroke-width': 2 }),
     meta ? [s('path', { d: `M${X0} ${y(meta)}H${W - 8}`, stroke: '#7c2f16', 'stroke-width': 2.5, 'stroke-dasharray': '3 5' }), s('text', { x: X0 + 6, y: y(meta) - 7, class: 'fg-n forte' }, L('meta', 'goal'))] : null, la(`M${ponto(1).join('L')}`, COR.caixa, 6), novelo(x(n), y(faixas[n][1]), 8, COR.caixa));
 }
@@ -53,6 +53,6 @@ const k0 = c => s('path', { d: 'M5 2C13 6 18 18 17 35C5 30 1 16 5 2Z', fill: c, 
 export const legenda = (itens, cls = '') => h('ul', { class: `fg-leg ${cls}` }, itens.map(i => { const b = h('i', { 'aria-hidden': 'true', class: i.traco ? `tr-${i.traco}` : '' }); b.style.setProperty('--c', COR[i.cor] || i.cor); return h('li', {}, b, h('span', {}, i.nome, i.txt ? [' ', h('b', {}, i.txt)] : null)); }));
 // a varanda do tempo: três futuros da mesma queda, com e sem a regra
 export function varanda(fut, ini, rotulo) {
-  const W = 440, H = 250, X0 = 62, Y0 = 216, M = fut.s.length - 1, todos = [...fut.s, ...fut.serieSegura], hi = Math.max(...todos) * 1.05, lo = Math.min(...todos) * .9, y = v => Y0 - (v - lo) / (hi - lo) * 196, x = k => X0 + k / M * (W - X0 - 14), d = a => `M${a.map((v, k) => `${x(k).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}`, igual = fut.s.every((v, k) => Math.abs(v - fut.serieSegura[k]) < 1);
+  const W = 440, H = 250, X0 = 78, Y0 = 216, M = fut.s.length - 1, todos = [...fut.s, ...fut.serieSegura], hi = Math.max(...todos) * 1.05, lo = Math.min(...todos) * .9, y = v => Y0 - (v - lo) / (hi - lo) * 196, x = k => X0 + k / M * (W - X0 - 14), d = a => `M${a.map((v, k) => `${x(k).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}`, igual = fut.s.every((v, k) => Math.abs(v - fut.serieSegura[k]) < 1);
   return s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'figura', role: 'img', 'aria-label': rotulo }, eixos(W, H, X0, Y0, lo, hi, y, M, L('meses', 'months'), 4), igual ? null : s('path', { d: d(fut.serieSegura), fill: 'none', stroke: '#3f5a68', 'stroke-width': 3, 'stroke-dasharray': '8 5' }), la(d(fut.s), COR.acoes, 6), novelo(x(M), y(fut.s[M]), 8, COR.acoes));
 }

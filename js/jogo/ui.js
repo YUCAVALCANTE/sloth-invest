@@ -75,7 +75,7 @@ export const numeroBR = n => String(n).replace('.', L(',', '.'));
 // o quadrado de um mundo: ainda novelo (fechado), na agulha (aberto) ou terminado (pronto)
 export const mundo = (n, estado = 'pronto', classe = '') => { const nn = String(n).padStart(2, '0'), nov = estado === 'fechado'; return h('img', { class: `quadro ${estado} ${classe}`, src: `img/${nov ? 'novelo' : 'mundo'}-${nn}${estado === 'aberto' ? '-obra' : ''}.webp`, alt: '', width: nov ? 330 : 420, height: nov ? 300 : 420, decoding: 'async' }); };
 // tabela de leitura: a primeira coluna é o nome da linha
-export const tabela = (cab, ls, rotulo) => h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': rotulo }, h('table', { class: 'tab-papel' }, h('caption', {}, rotulo), h('thead', {}, h('tr', {}, cab.map(c => (c ? h('th', { scope: 'col' }, c) : h('td', {}))))), h('tbody', {}, ls.map(l => h('tr', {}, l.map((c, i) => h(i ? 'td' : 'th', i ? {} : { scope: 'row' }, c)))))));
+export const tabela = (cab, ls, rotulo) => h('div', { class: 'tab-rolagem', tabindex: '0', role: 'region', 'aria-label': rotulo }, h('table', { class: 'tab-papel' }, h('caption', {}, rotulo), h('thead', {}, h('tr', {}, cab.map(c => (c ? h('th', { scope: 'col' }, c) : h('td', {}))))), h('tbody', {}, ls.map(l => h('tr', {}, l.map((c, i) => h(i ? 'td' : 'th', i ? { 'data-c': cab[i] || '' } : { scope: 'row' }, c)))))));
 
 export const rodape = () => h('footer', { class: 'rodape' }, h('p', {}, t('rodape')),
   h('p', { class: 'links' }, h('a', { href: '/code-fauna/' }, L('Todos os jogos da Code Fauna', 'All Code Fauna games')), h('a', { href: L('ementa/', 'ementa/?lang=en') }, t('ementa')),

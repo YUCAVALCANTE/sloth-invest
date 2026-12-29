@@ -25,7 +25,7 @@ function sloth(ctx, humor = '', { obra = true } = {}) {
   bola(ctx, 300, 432, 134, 142, pelo, { w: 13, h: 10.5 });
   for (const s of [-1, 1]) { garras(ctx, 300 + s * 160, 600, s > 0 ? .95 : Math.PI - .95, 44); bola(ctx, 300 + s * 152, 586, 45, 34, manchado('#9c6c43', '#8d5f3a', '#b27f52'), { w: 12, h: 9.5 }); }
   coleira(ctx, 300, 312, 1.12, 1.05);
-  if (obra) { const X = 300, Y = 515; quadrado(ctx, X, Y, 138, ['#efe3c6', '#b5532f', '#5d7f45', '#c8902f'], { gr: 15, ate: humor === 'feliz' ? 1 : .86, miolo: d => bola(ctx, X, Y, d, d, '#d9a63c', { w: 6, h: 5, sombra: 0 }) }); fio(ctx, [[360, 580], [366, 612], [346, 632], [300, 626], [262, 634]], { cor: '#c8902f', g: 7 }); }
+  if (obra) { const X = 300, Y = 515; fio(ctx, [[340, 560], [358, 588], [362, 614], [344, 632], [300, 626], [262, 634]], { cor: '#c8902f', g: 7 }); quadrado(ctx, X, Y, 138, ['#efe3c6', '#b5532f', '#5d7f45', '#c8902f'], { gr: 15, ate: humor === 'feliz' ? 1 : .86, miolo: d => bola(ctx, X, Y, d, d, '#d9a63c', { w: 6, h: 5, sombra: 0 }) });  }
   if (humor === 'preocupa') { braco({ pts: [[190, 345], [128, 440], [170, 512], [232, 512]] }); garras(ctx, 236, 510, -.05, 42); braco({ pts: [[410, 345], [470, 402], [508, 372], [474, 316], [408, 292]] }); garras(ctx, 404, 292, Math.PI + .5, 40); }
   else if (humor === 'feliz') { braco({ pts: [[190, 345], [104, 300], [70, 210], [92, 130]] }); garras(ctx, 93, 126, -1.2, 46); braco({ pts: [[410, 345], [478, 440], [430, 520], [372, 516]] }); garras(ctx, 368, 514, Math.PI + .05, 42); }
   else { braco({ pts: [[190, 345], [122, 440], [166, 520], [232, 520]] }); garras(ctx, 236, 518, -.1, 42); braco({ pts: [[410, 345], [478, 440], [434, 512], [368, 500]] }); garras(ctx, 364, 498, Math.PI + .2, 46); }

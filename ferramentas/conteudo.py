@@ -129,3 +129,5 @@ TN = {"caixa": L("Fio de resgate diário", "Daily-access yarn"), "pre": L("Títu
       "imob": L("Fundo imobiliário amplo", "Broad property fund"), "ext": L("Índice do exterior", "Foreign index"), "acoes": L("Índice de ações", "Share index")}
 def ps(**k): return [pc("p_" + i, TN[i], v) for i, v in k.items()]
 SOMA = meta(L("A manta soma **100%**", "The blanket adds up to **100%**"), ["soma", "=", 100], L("As partes da manta precisam somar 100%.", "The parts of the blanket must add up to 100%."))
+
+T_FIO = termo(L("Fio de resgate diário", "Daily-access yarn"), L("Investimento pós-fixado que sai no mesmo dia ou no dia seguinte e quase não oscila: Tesouro Selic, CDB com resgate diário, fundo DI simples. São tipos, não indicações.", "A floating-rate investment you can withdraw the same or next day and that hardly swings: Tesouro Selic, a daily-access CDB, a simple DI fund. These are types, not recommendations."))

@@ -112,7 +112,7 @@ function placar() {
 
 function prateleira() {
   const dev = itensDevidos(C).length, conq = calcularConquistas(C, E.estado());
-  const item = (href, img, rot, sub) => h('li', {}, h('a', { href }, h('img', { src: `img/${img}.webp`, alt: '', width: 240, height: 240, loading: 'lazy' }), h('b', {}, rot), h('small', {}, sub)));
+  const item = (href, img, rot, sub) => h('li', {}, h('a', { href }, h('img', { src: `img/${img}.webp`, alt: '', width: 240, height: 240 }), h('b', {}, rot), h('small', {}, sub)));
   return h('nav', { class: 'prateleira', 'aria-label': t('gavetas') }, h('ul', {},
     item('#/oficina', 'selo-mesa', t('oficina'), t('oficinaTx')), item('#/revisao', 'selo-revisao', t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
     item('#/diario', 'selo-primeira', t('diario'), t('diarioTx', { n: totalFeitas(C) })), item('#/conquistas', 'selo-sequencia', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
@@ -138,8 +138,8 @@ function telaMundo(n) {
 // ---------- caderno: as regras das missões concluídas e as palavras de cada mundo ----------
 function telaDiario() {
   const feita = id => E.estado().missoes[id]?.concluida, mundos = C.mundos.filter(m => m.missoes.some(feita));
-  limpar(raiz).append(h('div', { class: 'pagina' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('diario')),
-    h('div', { class: 'diario-topo' }, h('p', { class: 'lead' }, mundos.length ? L('As regras que você já costurou, mundo por mundo.', 'The rules you have already sewn, world by world.') : L('O caderno está em branco. Cada missão concluída deixa aqui a sua regra.', 'The notebook is blank. Each mission you complete leaves its rule here.')), h('img', { src: 'img/sloth-feliz.webp', alt: '', width: 840, height: 924 }))),
+  limpar(raiz).append(h('div', { class: 'pagina' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' },
+    h('div', { class: 'diario-topo' }, h('div', {}, h('h1', { tabindex: '-1' }, t('diario')), h('p', { class: 'lead' }, mundos.length ? L('As regras que você já costurou, mundo por mundo.', 'The rules you have already sewn, world by world.') : L('O caderno está em branco. Cada missão concluída deixa aqui a sua regra.', 'The notebook is blank. Each mission you complete leaves its rule here.'))), h('img', { src: 'img/sloth-feliz.webp', alt: '', width: 840, height: 924 }))),
     mundos.map(m => h('section', { class: 'papel medida-mundo' }, h('div', { class: 'mm-cab' }, quadro(m.numero, 'pronto', 'qd-mini'), h('h2', {}, h('span', {}, String(m.numero).padStart(2, '0')), nomeMundo(m.numero))), h('ul', {}, m.missoes.filter(feita).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra), h('details', {}, h('summary', {}, t('termos')), h('dl', {}, C.missoes[id].termos.map(x => h('div', {}, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span'))))))))))), rodape()));
   raiz.querySelector('h1').focus();
 }
