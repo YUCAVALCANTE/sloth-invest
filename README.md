@@ -37,7 +37,7 @@ HTML, CSS e JavaScript puros, sem etapa de build. O conteúdo é escrito em Pyth
 | `ferramentas/arte/` | a arte em crochê, desenhada ponto a ponto por código |
 | `js/jogo/contas.js` | as contas e as simulações, em funções puras |
 | `js/jogo/parametros.js` | impostos, garantias, fontes e data de conferência |
-| `supabase/esquema.sql` | tabela do progresso para quem usa a conta opcional |
+| `supabase/esquema.sql` | tabela do progresso para quem usa a conta |
 
 ## Testes
 
