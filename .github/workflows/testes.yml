@@ -44,6 +44,7 @@ jobs:
           sleep 1
           node testes/jogo.mjs http://localhost:8765/
           node testes/conta.mjs http://localhost:8765/
+          node testes/aparelhos.mjs http://localhost:8765/
           node testes/porta.mjs http://localhost:8765/
           # as três telas (computador, iPhone e 320 px) ao mesmo tempo; qualquer problema reprova
           for i in 0 1 2; do node testes/acessibilidade.mjs http://localhost:8765/ $i > acess-$i.txt 2>&1 & pids="$pids $!"; done
