@@ -64,7 +64,7 @@ const T = {
     erroCarregar: 'O jogo não terminou de baixar. Pode ter sido a internet.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
     oficina: 'Oficina livre', oficinaTx: 'Comparar, simular e anotar', regras: 'Regras e fontes', especie: 'A preguiça de verdade', quemSloth: 'Sloth', quemZe: 'Zé Sagui', quemAnta: 'Dona Anta',
     naoRecomenda: 'É estudo: o jogo não recomenda investimentos.',
-    nivelNome1: 'Ponta do fio', nivelNome2: 'Primeira laçada', nivelNome3: 'Corrente firme', nivelNome4: 'Ponto baixo', nivelNome5: 'Ponto alto', nivelNome6: 'Quadrado perfeito', nivelNome7: 'Mestre da manta',
+    nivelNome1: 'Ponta do fio', nivelNome2: 'Primeira laçada', nivelNome3: 'Corrente firme', nivelNome4: 'Ponto baixo', nivelNome5: 'Ponto alto', nivelNome6: 'Quadrado perfeito', nivelNome7: 'Mestre da manta', nivelNome8: 'Trama paciente', nivelNome9: 'Guardiã do novelo', nivelNome10: 'Lenda da copa',
   },
   en: {
     tentarDeNovo: 'Try again',
@@ -95,7 +95,7 @@ const T = {
     erroCarregar: 'The game didn\'t finish downloading. It may have been the connection.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
     oficina: 'Open workshop', oficinaTx: 'Compare, simulate and note', regras: 'Rules and sources', especie: 'The real sloth', quemSloth: 'Sloth', quemZe: 'Zé Sagui', quemAnta: 'Dona Anta',
     naoRecomenda: 'This is study: the game does not recommend investments.',
-    nivelNome1: 'Yarn end', nivelNome2: 'First loop', nivelNome3: 'Firm chain', nivelNome4: 'Single crochet', nivelNome5: 'Double crochet', nivelNome6: 'Perfect square', nivelNome7: 'Blanket master',
+    nivelNome1: 'Yarn end', nivelNome2: 'First loop', nivelNome3: 'Firm chain', nivelNome4: 'Single crochet', nivelNome5: 'Double crochet', nivelNome6: 'Perfect square', nivelNome7: 'Blanket master', nivelNome8: 'Patient weave', nivelNome9: 'Keeper of the yarn', nivelNome10: 'Canopy legend',
   },
 };
 
