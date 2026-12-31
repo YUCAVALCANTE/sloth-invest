@@ -102,3 +102,8 @@ dialog { border: 0; border-radius: 22px; background: var(--papel); color: var(--
 .sem-movimento .oi { display: none; }
 .foco.acena .no-palco { animation: acena 1.2s ease-in-out 2; transform-origin: 50% 100%; }
 @keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }
+
+/* a Sloth vai de um mundo para o outro no mapa; clicar no bicho faz ele falar */
+.sloth-viva { cursor: pointer; }
+.cela { position: relative; } .cela:has(> .marco-anda) { z-index: 3; }
+.marco-anda { position: absolute; z-index: 3; right: -9%; top: 24%; width: 40%; pointer-events: none; } .marco-anda img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 3px #0006); }
